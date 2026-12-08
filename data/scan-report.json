@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-08",
+  "started_at": "2026-12-08T18:14:20+00:00",
+  "sources": [
+    {
+      "source": "FindAPhD",
+      "status": "error",
+      "fetched": 0,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [
+        "https://www.findaphd.com/phds/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/?Sort=I",
+        "https://www.findaphd.com/phds/funded-phd-projects/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/funded-phd-projects/?Sort=I"
+      ],
+      "seconds": 0.1
+    },
+    {
+      "source": "ProFellow",
+      "status": "ok",
+      "fetched": 12,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [],
+      "seconds": 2.9
+    },
+    {
+      "source": "ScholarshipPortal",
+      "status": "error",
+      "fetched": 0,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [
+        "https://www.scholarshipportal.com/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.scholarshipportal.com/scholarships",
+        "https://www.mastersportal.com/scholarships/: HTTPError: 403 Client Error: Forbidden for url: https://www.mastersportal.com/scholarships/"
+      ],
+      "seconds": 2.2
+    },
+    {
+      "source": "EURAXESS",
+      "status": "empty",
+      "fetched": 0,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [
+        "listing fetched but no matching links (site may render with JavaScript or changed layout)"
+      ],
+      "seconds": 2.1
+    },
+    {
+      "source": "DAAD",
+      "status": "error",
+      "fetched": 0,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&in"
+      ],
+      "seconds": 0.4
+    },
+    {
+      "source": "Scholars4Dev",
+      "status": "ok",
+      "fetched": 10,
+      "in_scope": 4,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 4,
+      "notes": [],
+      "seconds": 2.4
+    },
+    {
+      "source": "Erasmus Mundus Catalogue",
+      "status": "ok",
+      "fetched": 198,
+      "in_scope": 198,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 198,
+      "notes": [],
+      "seconds": 20.5
+    },
+    {
+      "source": "IEFA",
+      "status": "error",
+      "fetched": 0,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [
+        "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
+      ],
+      "seconds": 0.2
+    },
+    {
+      "source": "EduCanada",
+      "status": "ok",
+      "fetched": 6,
+      "in_scope": 0,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 0,
+      "notes": [],
+      "seconds": 16.2
+    },
+    {
+      "source": "Opportunity Desk",
+      "status": "ok",
+      "fetched": 19,
+      "in_scope": 8,
+      "new": 2,
+      "merged": 0,
+      "duplicate": 6,
+      "notes": [],
+      "seconds": 7.4
+    }
+  ],
+  "dropped_placeholders": 0,
+  "new": 2,
+  "expired": 0,
+  "active_total": 212,
+  "archive_total": 0,
+  "requests": 36,
+  "finished_at": "2026-12-08T18:15:15+00:00"
+}

@@ -1,0 +1,71 @@
+name: Daily scholarship scan
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # 02:00 UTC daily
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated source names to scan (blank = all 10)"
+        required: false
+        default: ""
+  # Running on scanner changes tests the code and refreshes data on the PR branch, so
+  # reviewers can see real results before merge.
+  pull_request:
+    paths:
+      - "scripts/daily_scan.py"
+      - "scripts/scanner/**"
+      - "scripts/requirements-scan.txt"
+      - ".github/workflows/daily-scholarships.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scholarship-scan-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements-scan.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements-scan.txt
+
+      - name: Unit tests
+        run: python -m pytest -q scripts/tests
+
+      - name: Scan the 10 portals
+        id: scan
+        run: python scripts/daily_scan.py --only "${{ github.event.inputs.only }}"
+
+      - name: Commit updated data
+        # Never push from fork PRs (no write token there anyway).
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          MSG: ${{ steps.scan.outputs.commit_message }}
+        run: |
+          git config user.name "shelfscout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/scholarships.json data/archive.json data/scan-report.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -m "$MSG"
+          for i in 1 2 3; do
+            git push origin "HEAD:${{ github.head_ref || github.ref_name }}" && exit 0
+            git pull --rebase origin "${{ github.head_ref || github.ref_name }}"
+          done
+          exit 1
