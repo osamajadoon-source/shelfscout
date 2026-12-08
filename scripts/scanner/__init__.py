@@ -1,0 +1,1 @@
+"""ShelfScout daily scholarship scanner."""
