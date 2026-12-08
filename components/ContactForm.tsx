@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  CGPA_SCALES, COUNTRIES, EDUCATION_LEVELS, ENGLISH_TESTS, FUNDING_NEEDS, HEARD_FROM, INTAKE_TERMS, INTERVIEW_LEVELS,
+  CGPA_SCALES, COUNTRIES, EDUCATION_LEVELS, ENGLISH_TESTS, FUNDING_NEEDS, HEARD_FROM, INTAKE_TERMS,
   POPULAR_DESTINATIONS, POSTGRAD_LEVELS, SCHOOL_QUALIFICATIONS, SERVICES, SERVICE_FEE_USD, intakeYears, type ServiceId,
 } from "@/lib/contact";
 
@@ -53,14 +53,12 @@ type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; ref: stri
 
 export function ContactForm() {
   const [serviceId, setServiceId] = useState<ServiceId | "">("");
-  const [interviewLevel, setInterviewLevel] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const years = useMemo(() => intakeYears(), []);
 
   const service = SERVICES.find((s) => s.id === serviceId);
-  const track =
-    service?.track === "choose" ? (interviewLevel === "Bachelor's" ? "bachelors" : interviewLevel ? "postgrad" : "none") : service?.track ?? "none";
-  const showStudyPlan = !!service && service.track !== "none";
+  const track = service?.track;
+  const showStudyPlan = !!service;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -162,14 +160,6 @@ export function ContactForm() {
             ))}
           </div>
         </div>
-        {service?.track === "choose" && (
-          <Field label="Interview is for" required>
-            <select name="Study level" required value={interviewLevel} onChange={(e) => setInterviewLevel(e.target.value)} className={input}>
-              <option value="" disabled>Select level</option>
-              {INTERVIEW_LEVELS.map((o) => <option key={o}>{o}</option>)}
-            </select>
-          </Field>
-        )}
         {service?.track === "postgrad" && <Field label="Applying for" required><Select name="Study level" options={POSTGRAD_LEVELS} required placeholder="Select level" /></Field>}
       </Section>
 
