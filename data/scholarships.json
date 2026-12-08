@@ -8,9 +8,7 @@
     "institution": "German Academic Exchange Service (DAAD)",
     "funding_type": "Fully Funded",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "Developing countries (DAC list)"
-    ],
+    "eligible_nationalities": "Developing countries (DAC list)",
     "discipline": "Development-related fields",
     "summary": "DAAD's EPOS programme funds professionals from developing countries to take selected development-focused Master's and PhD courses at German universities. Funding covers a monthly stipend, travel, health insurance and a study allowance. Deadlines vary by course, so check the course list on the official page.",
     "source_name": "DAAD",
@@ -27,9 +25,7 @@
     "institution": "European Education and Culture Executive Agency (EACEA)",
     "funding_type": "Fully Funded",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "All countries"
-    ],
+    "eligible_nationalities": "All nationalities",
     "discipline": "Any discipline",
     "summary": "Erasmus Mundus Joint Master's programmes are taught by consortia of universities across at least two European countries. Top-ranked applicants receive a scholarship covering participation costs, travel and a monthly allowance. Each programme sets its own deadline, typically between October and February.",
     "source_name": "Erasmus Mundus Catalogue",
@@ -46,9 +42,7 @@
     "institution": "European Commission (MSCA)",
     "funding_type": "Stipend + Tuition",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "All countries (mobility rule applies)"
-    ],
+    "eligible_nationalities": "All countries (mobility rule applies)",
     "discipline": "Any discipline",
     "summary": "MSCA Doctoral Networks recruit doctoral candidates into fully salaried three-year positions across European universities and companies. Candidates must not have lived in the host country for more than 12 of the last 36 months. Vacancies open throughout the year on EURAXESS.",
     "source_name": "EURAXESS",
@@ -65,9 +59,7 @@
     "institution": "UK Foreign, Commonwealth & Development Office",
     "funding_type": "Fully Funded",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "Chevening-eligible countries"
-    ],
+    "eligible_nationalities": "Chevening-eligible countries",
     "discipline": "Any discipline",
     "summary": "Chevening funds one-year taught Master's degrees at any UK university for future leaders with at least two years of work experience. The award covers tuition, a monthly stipend, flights and visa costs. Applications usually open in August and close in early November.",
     "source_name": "Scholars4Dev",
@@ -84,9 +76,7 @@
     "institution": "UKRI-funded UK universities",
     "funding_type": "Stipend + Tuition",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "All countries"
-    ],
+    "eligible_nationalities": "All nationalities",
     "discipline": "Engineering",
     "summary": "UK doctoral training partnerships advertise funded PhD projects covering tuition fees and a tax-free stipend at the UKRI rate for 3.5 years. Many projects now accept international applicants for a share of places. Each project lists its own supervisor and closing date.",
     "source_name": "FindAPhD",
@@ -103,9 +93,7 @@
     "institution": "Government of Canada tri-agencies",
     "funding_type": "Partial",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "All countries"
-    ],
+    "eligible_nationalities": "All nationalities",
     "discipline": "Any discipline",
     "summary": "Canada's federal research councils fund high-achieving doctoral students through annual graduate scholarships paid as a yearly stipend. International students are nominated through their Canadian university. Check EduCanada for the current programme name and nomination timeline.",
     "source_name": "EduCanada",
@@ -122,9 +110,7 @@
     "institution": "U.S. Department of State",
     "funding_type": "Fully Funded",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "Fulbright partner countries"
-    ],
+    "eligible_nationalities": "Fulbright partner countries",
     "discipline": "Any discipline",
     "summary": "The Fulbright Foreign Student Program funds graduate students and young professionals from about 160 countries to study in the United States. Awards generally cover tuition, airfare, a living stipend and health insurance. Deadlines are set by each country's Fulbright commission or US embassy.",
     "source_name": "ProFellow",
@@ -141,9 +127,7 @@
     "institution": "Swedish Institute",
     "funding_type": "Fully Funded",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "SI-eligible countries"
-    ],
+    "eligible_nationalities": "SI-eligible countries",
     "discipline": "Any discipline",
     "summary": "The Swedish Institute funds Master's study in Sweden for professionals with leadership experience from selected countries. The scholarship covers tuition, a monthly living allowance, insurance and a travel grant. Applicants must first apply to an eligible Swedish Master's programme.",
     "source_name": "ScholarshipPortal",
@@ -160,9 +144,7 @@
     "institution": "Various US institutions",
     "funding_type": "Partial",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "All countries"
-    ],
+    "eligible_nationalities": "All nationalities",
     "discipline": "Any discipline",
     "summary": "A rolling set of partial grants open to international students pursuing graduate degrees, mainly in the United States. Award amounts vary and usually cover part of tuition. Each award has its own eligibility rules on the source listing.",
     "source_name": "IEFA",
@@ -179,9 +161,7 @@
     "institution": "Various funders",
     "funding_type": "Stipend + Tuition",
     "deadline": "Rolling",
-    "eligible_nationalities": [
-      "All countries"
-    ],
+    "eligible_nationalities": "All nationalities",
     "discipline": "Social Sciences",
     "summary": "Opportunity Desk aggregates funded doctoral and early-career research fellowships offered by foundations and universities worldwide. Typical packages include a stipend and research costs. Eligibility and deadlines differ per fellowship.",
     "source_name": "Opportunity Desk",

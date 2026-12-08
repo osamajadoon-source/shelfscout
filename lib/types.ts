@@ -10,11 +10,11 @@ export interface Scholarship {
   title: string;
   slug: string;
   degree_level: DegreeLevel;
-  host_country: string; // e.g. "Germany", or "Multiple"
+  host_country: string; // e.g. "Germany", "Multiple", or "Unspecified"
   institution: string;
   funding_type: FundingType;
   deadline: string; // "YYYY-MM-DD" | "Rolling"
-  eligible_nationalities: string[];
+  eligible_nationalities: string; // free text, "All nationalities" when unknown
   discipline: string;
   summary: string;
   source_name: SourceName;

@@ -8,9 +8,7 @@
     "institution": "Example University",
     "funding_type": "Fully Funded",
     "deadline": "2026-11-01",
-    "eligible_nationalities": [
-      "All countries"
-    ],
+    "eligible_nationalities": "All nationalities",
     "discipline": "Computer Science",
     "summary": "A sample expired listing used to test the archive flow. Expired pages stay live with a banner pointing to the current cycle so search engines keep the URL. Replace with real data once the scanner runs.",
     "source_name": "EURAXESS",
