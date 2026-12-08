@@ -5,6 +5,7 @@ const nav = [
   { href: "/degree/phd", label: "PhD" },
   { href: "/funding/fully-funded", label: "Fully funded" },
   { href: "/search", label: "Search" },
+  { href: "/contact", label: "Get help" },
 ];
 
 export function SiteHeader() {
