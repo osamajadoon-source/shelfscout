@@ -2,11 +2,14 @@ import Link from "next/link";
 import type { Scholarship } from "@/lib/types";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import { ScholarshipGrid } from "./ScholarshipCard";
+import { JsonLd } from "./seo/JsonLd";
+import { hubPageGraph } from "@/lib/seo/jsonld";
 
 export function HubPage({
-  heading, intro, items, crumbs, siblings,
+  heading, intro, items, crumbs, siblings, path,
 }: {
   heading: string;
+  path: string;
   intro: string;
   items: Scholarship[];
   crumbs: Crumb[];
@@ -15,6 +18,15 @@ export function HubPage({
   const latest = items[0]?.date_added;
   return (
     <>
+      <JsonLd
+        data={hubPageGraph({
+          name: heading,
+          description: intro,
+          path,
+          items,
+          crumbs: crumbs.map((c) => ({ name: c.name, path: c.href ?? path })),
+        })}
+      />
       <Breadcrumbs items={crumbs} />
       <h1 className="text-3xl font-bold">{heading}</h1>
       <p className="mt-3 max-w-3xl text-slate-700">{intro}</p>

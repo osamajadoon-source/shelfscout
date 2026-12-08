@@ -11,16 +11,14 @@ export const generateStaticParams = () => getCountries().map((c) => ({ country: 
 type Props = { params: Promise<{ country: string }> };
 
 const find = (slug: string) => getCountries().find((c) => c.slug === slug);
-const heading = (name: string) => (name === "Multiple" ? "Multi-Country Scholarships" : `Scholarships in ${name}`);
+const heading = (name: string) => `Scholarships in ${name}`;
 const intro = (name: string) =>
-  name === "Multiple"
-    ? "Master's and PhD scholarships hosted across several countries, such as joint European degrees and doctoral networks, updated daily from 10 scholarship portals."
-    : `Funded Master's and PhD scholarships to study in ${name}, updated daily from 10 leading scholarship portals. Each listing links to the official source.`;
+  `Funded Master's and PhD scholarships to study in ${name}, updated daily from 10 leading scholarship portals. Each listing links to the official source.`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = find((await params).country);
   if (!c) return {};
-  return hubMetadata({ kind: "country", slug: c.slug, title: `${heading(c.name)}: Master's & PhD Funding`, description: intro(c.name), count: c.count });
+  return hubMetadata({ kind: "country", slug: c.slug, title: heading(c.name), description: intro(c.name), count: c.count });
 }
 
 export default async function CountryHubPage({ params }: Props) {
@@ -29,6 +27,7 @@ export default async function CountryHubPage({ params }: Props) {
   return (
     <HubPage
       heading={`${heading(c.name)} for Master's & PhD`}
+      path={`/country/${c.slug}`}
       intro={intro(c.name)}
       items={getByCountry(c.slug)}
       crumbs={[{ name: "Home", href: "/" }, { name: c.name }]}

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { level } = await params;
   const hub = DEGREE_HUBS[level as DegreeHub];
   if (!hub) return {};
-  return hubMetadata({ kind: "degree", slug: level, title: `${hub.heading} (Updated Daily)`, description: intro(hub.label), count: getByDegree(level as DegreeHub).length });
+  return hubMetadata({ kind: "degree", slug: level, title: hub.heading, description: intro(hub.label), count: getByDegree(level as DegreeHub).length });
 }
 
 export default async function DegreeHubPage({ params }: Props) {
@@ -26,6 +26,7 @@ export default async function DegreeHubPage({ params }: Props) {
   return (
     <HubPage
       heading={hub.heading}
+      path={`/degree/${level}`}
       intro={intro(hub.label)}
       items={getByDegree(level as DegreeHub)}
       crumbs={[{ name: "Home", href: "/" }, { name: hub.label }]}
