@@ -59,3 +59,22 @@ def test_out_of_scope_returns_none():
     item = RawItem("Opportunity Desk", "Call for Applications: Youth Photography Contest 2027",
                    "https://opportunitydesk.org/2026/12/01/photo/", "Open to young photographers.")
     assert normalize(item, TODAY) is None
+
+
+def test_roundups_and_closed_items_skipped():
+    for t in ["Top 20+ Scholarships in Sweden for International Students",
+              "7 LinkedIn Tips for College Students", "New Scholarships at Oxford, NTU and Geneva",
+              "10 Global Scholarship Opportunities Currently Open"]:
+        assert normalize(RawItem("Scholars4Dev", t, "https://x.org/1", "Master's scholarships"), TODAY) is None
+    closed = RawItem("Scholars4Dev", "Old Master's Scholarship at Durham University", "https://x.org/2",
+                     "Deadline: 1 March 2026")
+    assert normalize(closed, TODAY) is None
+
+
+def test_institution_and_nationality_cleanup():
+    from scanner.normalize import detect_institution, detect_nationalities
+    assert detect_institution("Rule of Law Scholarship", "Field: Law Scholarship Unrestricted Law School") == "Unspecified"
+    assert detect_institution("Ruth First Scholarship at Durham University", "") == "Durham University"
+    assert detect_institution("Mastercard Foundation Scholars Program at the University of Cambridge", "") == "University of Cambridge"
+    assert detect_nationalities("Nationality: China Host Countries: Canada and United States") == "China"
+    assert detect_nationalities("Nationality: Unrestricted Host Countries: Japan") == "All nationalities"

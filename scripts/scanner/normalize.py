@@ -72,6 +72,16 @@ POSTDOC_RX = re.compile(r"\b(post-?doc(toral)?)\b", re.I)
 UNDERGRAD_RX = re.compile(r"\b(undergraduate|bachelor'?s?|high school|secondary school)\b", re.I)
 
 
+ROUNDUP_RX = re.compile(
+    r"^(top\s+)?\d+\+?\s|^new scholarships\b|\btips\b|\bcurrently open\b|\bclosing soon\b|\bweekly\b|"
+    r"\bhow to\b|\bwebinar\b|\binterview\b|\bpodcast\b|\bguide\b", re.I)
+
+
+def is_roundup(title: str) -> bool:
+    """Listicles, newsletters and advice posts are not individual scholarships."""
+    return bool(ROUNDUP_RX.search(title))
+
+
 def detect_degree(title: str, text: str) -> str | None:
     """Return a schema degree_level, or None if the item is not Master's/PhD level."""
     t_master, t_phd = bool(MASTERS_RX.search(title)), bool(PHD_RX.search(title))
@@ -161,19 +171,29 @@ def detect_country(title: str, text: str) -> str:
     return "Unspecified"
 
 
-INSTITUTION_RX = re.compile(
-    r"\b((?:[A-Z][\w'’&.-]*\s){0,4}(?:University|Universität|Université|Universiteit|Universidad|Università|Institute|College|School)"
-    r"(?:\s(?:of|for|de|di)\s(?:the\s)?(?:[A-Z][\w'’&.-]*\s?){1,4})?)")
+_CAP = r"[A-Z][\w'’&.-]*"
+INSTITUTION_PATTERNS = [
+    # "University of Edinburgh", "Institute of Science and Technology Austria"
+    re.compile(rf"\b((?:University|Institute|College|School|Academy) (?:of|for) (?:the )?{_CAP}(?: (?:and |of |for )?{_CAP}){{0,3}})"),
+    # "Durham University", "Luiss Business School", "Nuffield College"
+    re.compile(rf"\b((?:{_CAP} ){{1,3}}(?:University|Universität|Université|Universiteit|Universidad|Università|Institute|College|Business School|School of \w+))\b"),
+]
+_NOT_INSTITUTION = re.compile(
+    r"\b(scholarships?|fellowships?|funded|tips?|unrestricted|grants?|award|program(me)?s?|international|"
+    r"top|new|graduate school|apply|deadline|open|call|global|master'?s|masters|ph\\.?d|mba|doctoral)\b", re.I)
 
 
 def detect_institution(title: str, text: str) -> str:
     for s in (title, text[:1500]):
-        m = INSTITUTION_RX.search(s)
-        if m:
-            inst = clean_text(m.group(1)).strip(" ,.-")
-            inst = re.sub(r"^(At|The|In|For|And|With|By)\s+", "", inst)
-            if len(inst.split()) >= 2:
-                return inst
+        for rx in INSTITUTION_PATTERNS:
+            for m in rx.finditer(s):
+                inst = clean_text(m.group(1)).strip(" ,.-")
+                inst = re.sub(r"^(At|The|In|For|And|With|By|Of)\s+", "", inst)
+                bad = _NOT_INSTITUTION.search(inst)
+                if bad and re.search(r"University|Institute|College|School|Academy", inst[: bad.start()]):
+                    inst = inst[: bad.start()].strip(" ,.-")  # "University of Edinburgh Global Scholarships"
+                if len(inst.split()) >= 2 and not _NOT_INSTITUTION.search(inst):
+                    return inst
     return "Unspecified"
 
 
@@ -189,8 +209,10 @@ def detect_nationalities(text: str) -> str:
         (r"\bLatin America", "Latin American countries"),
         (r"\bAsian (students|countries)", "Asian countries"),
     ]
-    m = re.search(r"Nationalit(y|ies)\s*:\s*([^\n.]{2,80})", t)
-    if m and not re.search(r"unrestricted|any|all", m.group(2), re.I):
+    m = re.search(r"Nationalit(y|ies)\s*:\s*(.{2,80}?)(?=\s+(Host Countries|Field|Level|Deadline|Award)\b|[\n.]|$)", t)
+    if m:
+        if re.search(r"unrestricted|\bany\b|\ball\b", m.group(2), re.I):
+            return "All nationalities"
         return clean_text(m.group(2))
     for rx, label in patterns:
         if re.search(rx, t, re.I):
@@ -270,6 +292,8 @@ def normalize(item: RawItem, today: date) -> dict | None:
     title = clean_title(item.title)
     if len(title) < 5 or not item.url.startswith("http"):
         return None
+    if is_roundup(title):
+        return None
     text = clean_text(item.text)
     h = item.hints
     degree = h.get("degree_level") or detect_degree(title, text)
@@ -290,6 +314,8 @@ def normalize(item: RawItem, today: date) -> dict | None:
         "date_added": today.isoformat(),
         "status": "active",
     }
+    if rec["deadline"] != "Rolling" and rec["deadline"] < today.isoformat():
+        return None  # already closed when we first saw it: nothing to apply to
     rec["id"] = make_id(title, rec["institution"] if rec["institution"] != "Unspecified" else item.url)
     rec["slug"] = slugify(title)
     rec["summary"] = build_summary(rec)

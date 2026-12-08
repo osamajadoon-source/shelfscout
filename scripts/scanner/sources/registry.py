@@ -110,7 +110,7 @@ SOURCES = [
         homepage="https://www.educanada.ca",
         list_urls=[
             "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
-            "https://www.educanada.ca/scholarships-bourses/can/institutions/index.aspx?lang=eng",
+            "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng",
         ],
         link_pattern=r"educanada\.ca/scholarships-bourses/(non_can|can/institutions)/[\w-]+\.aspx\?lang=eng",
         exclude_pattern=r"/index\.aspx",
