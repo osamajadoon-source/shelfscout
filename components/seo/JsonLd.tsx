@@ -1,5 +1,5 @@
 /** Server component: renders a JSON-LD <script>. Escapes "<" so data can't close the tag. */
-export function JsonLd({ data }: { data: object }) {
+export function JsonLd({ data }: { data: object | object[] }) {
   return (
     <script
       type="application/ld+json"

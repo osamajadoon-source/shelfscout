@@ -1,23 +1,15 @@
 import activeJson from "@/data/scholarships.json";
 import archiveJson from "@/data/archive.json";
 import type { DegreeLevel, FundingType, Scholarship } from "./types";
+import { daysUntil, slugify, todayISO } from "./dates";
+import type { ExplorerItem } from "@/components/Explorer";
+
+export { daysUntil, slugify, todayISO };
 
 export const SITE_URL = "https://shelfscout.com";
 
 const active = activeJson as Scholarship[];
 const archived = archiveJson as Scholarship[];
-
-export function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-/** Today's date (UTC) as YYYY-MM-DD. */
-export const todayISO = () => new Date().toISOString().slice(0, 10);
 
 export function isExpired(s: Scholarship, today = todayISO()): boolean {
   return s.status === "expired" || (s.deadline !== "Rolling" && s.deadline < today);
@@ -99,8 +91,9 @@ export function getRelated(s: Scholarship, n = 4): Scholarship[] {
     .map(([o]) => o);
 }
 
-/** Whole days from today until the deadline; null for Rolling. */
-export function daysUntil(deadline: string, today = todayISO()): number | null {
-  if (deadline === "Rolling") return null;
-  return Math.round((Date.parse(deadline) - Date.parse(today)) / 86_400_000);
-}
+
+/** Slim records for the client-side search/filter UI. */
+export const toExplorerItems = (list: Scholarship[]): ExplorerItem[] =>
+  list.map(({ id, slug, title, institution, host_country, degree_level, funding_type, discipline, deadline, date_added, source_name }) => ({
+    id, slug, title, institution, host_country, degree_level, funding_type, discipline, deadline, date_added, source_name,
+  }));
