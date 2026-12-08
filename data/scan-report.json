@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "started_at": "2026-12-08T18:14:20+00:00",
+  "started_at": "2026-12-08T18:15:29+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -25,7 +25,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 2.9
+      "seconds": 2.8
     },
     {
       "source": "ScholarshipPortal",
@@ -52,20 +52,20 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.1
+      "seconds": 2.0
     },
     {
       "source": "DAAD",
-      "status": "error",
+      "status": "empty",
       "fetched": 0,
       "in_scope": 0,
       "new": 0,
       "merged": 0,
       "duplicate": 0,
       "notes": [
-        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&in"
+        "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 0.4
+      "seconds": 2.1
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 4,
       "notes": [],
-      "seconds": 2.4
+      "seconds": 4.9
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -87,7 +87,7 @@
       "merged": 0,
       "duplicate": 198,
       "notes": [],
-      "seconds": 20.5
+      "seconds": 20.2
     },
     {
       "source": "IEFA",
@@ -100,7 +100,7 @@
       "notes": [
         "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
       ],
-      "seconds": 0.2
+      "seconds": 0.3
     },
     {
       "source": "EduCanada",
@@ -111,25 +111,25 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 16.2
+      "seconds": 16.1
     },
     {
       "source": "Opportunity Desk",
       "status": "ok",
       "fetched": 19,
       "in_scope": 8,
-      "new": 2,
+      "new": 0,
       "merged": 0,
-      "duplicate": 6,
+      "duplicate": 8,
       "notes": [],
-      "seconds": 7.4
+      "seconds": 7.1
     }
   ],
   "dropped_placeholders": 0,
-  "new": 2,
+  "new": 0,
   "expired": 0,
   "active_total": 212,
   "archive_total": 0,
-  "requests": 36,
-  "finished_at": "2026-12-08T18:15:15+00:00"
+  "requests": 37,
+  "finished_at": "2026-12-08T18:16:27+00:00"
 }
