@@ -11,7 +11,7 @@ from . import robots
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "ShelfScoutBot/1.0 (+https://shelfscout.com/about; daily scholarship index)"
+USER_AGENT = "ShelfScoutBot/1.0 (+https://useshelfscout.com/about; daily scholarship index)"
 AGENT_TOKEN = "ShelfScoutBot"
 DEFAULT_DELAY = 2.0  # seconds between requests to the same host
 TIMEOUT = 25
