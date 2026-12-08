@@ -21,18 +21,16 @@ If `NEXT_PUBLIC_STRIPE_PAYMENT_LINK` is empty, the form still works and tells pa
 3. Payment Links > New > choose that product. Under After payment, show a confirmation page saying you'll reply within 2 working days.
 4. Copy the `https://buy.stripe.com/...` URL into `NEXT_PUBLIC_STRIPE_PAYMENT_LINK`.
 
-## 3. Free hosting that allows commercial use (Cloudflare Pages)
-Vercel Hobby is for non-commercial use only, so charging fees there breaks its terms. Cloudflare Pages' free plan allows commercial sites.
+## 3. Free hosting that allows commercial use (Cloudflare Workers)
+Vercel Hobby is for non-commercial use only. Cloudflare's free plan allows commercial sites.
+The repo has `wrangler.jsonc`, which serves the static export in `out/` as a Worker with static assets.
 
-1. Sign up at dash.cloudflare.com (free).
-2. Workers & Pages > Create > Pages > Connect to Git > pick `osamajadoon-source/shelfscout`.
-3. Build settings: Framework preset **None**, build command `npm run build`, output directory `out`.
-4. Environment variables (Production): `STATIC_EXPORT=1`, `NODE_VERSION=22`, plus the three `NEXT_PUBLIC_*` values above. Deploy.
-5. Check the `*.pages.dev` URL works, including `/contact`, `/sitemap.xml` and a scholarship page.
-6. Custom domain: in Cloudflare, Websites > Add a site > `useshelfscout.com` (Free plan). Cloudflare shows two nameservers.
-7. Namecheap: Domain List > Manage > Nameservers > **Custom DNS** > paste the two Cloudflare nameservers > save. Takes minutes to a few hours.
-8. Back in your Pages project > Custom domains > add `useshelfscout.com` and `www.useshelfscout.com`.
-9. Once the site loads from Cloudflare, remove the domain from the Vercel project (or delete the Vercel project).
+1. Cloudflare dashboard > Workers & Pages > `shelfscout` > Settings > Build.
+2. Build command: leave empty (wrangler.jsonc runs `npm run build:cf` itself). Deploy command: `npx wrangler deploy`. Root directory: `/`.
+3. Build variables: `NODE_VERSION=22`, `NEXT_PUBLIC_WEB3FORMS_KEY`, `NEXT_PUBLIC_STRIPE_PAYMENT_LINK`. These are read at build time, so redeploy after changing them.
+4. Push to `main` (or Deployments > Retry) and check the `*.workers.dev` URL, including `/contact` and `/sitemap.xml`.
+5. Custom domain: add `useshelfscout.com` to Cloudflare (Free plan), then in Namecheap set Nameservers to **Custom DNS** with the two Cloudflare nameservers. If Search Console was verified with a DNS TXT record, copy it into Cloudflare DNS first.
+6. Worker > Settings > Domains & Routes > Add > Custom domain: `useshelfscout.com` and `www.useshelfscout.com`.
+7. Once it loads from Cloudflare, remove the domain from Vercel.
 
-The daily scanner commits to `main`, and Cloudflare rebuilds on every push, so daily updates keep working.
-Search Console needs no change; if you verified with a DNS TXT record, copy that record into Cloudflare DNS before step 7.
+The daily scanner commits to `main`, which triggers a new Cloudflare build, so daily updates keep working.

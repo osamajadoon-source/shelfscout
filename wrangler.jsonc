@@ -1,0 +1,17 @@
+// Cloudflare Workers (static assets only, free plan). Build with `npm run build:cf`, which writes the static site to ./out.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shelfscout",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  // Branch builds on Cloudflare run `npx wrangler preview`, which needs this block.
+  "previews": {},
+  // Wrangler runs this before every deploy, so the Cloudflare "Build command" can stay empty.
+  "build": { "command": "npm run build:cf" },
+  "assets": {
+    "directory": "./out",
+    // /contact -> contact.html, and unknown URLs get out/404.html with a 404 status
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
