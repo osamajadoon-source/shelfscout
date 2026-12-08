@@ -78,3 +78,9 @@ def test_institution_and_nationality_cleanup():
     assert detect_institution("Mastercard Foundation Scholars Program at the University of Cambridge", "") == "University of Cambridge"
     assert detect_nationalities("Nationality: China Host Countries: Canada and United States") == "China"
     assert detect_nationalities("Nationality: Unrestricted Host Countries: Japan") == "All nationalities"
+
+
+def test_country_from_description_opening():
+    from scanner.normalize import detect_country
+    assert detect_country("Ghent University Doctoral Scholarships", "Ghent University in Belgium invites applications") == "Belgium"
+    assert detect_country("Some Scholarship", "Open to students from Kenya") == "Unspecified"

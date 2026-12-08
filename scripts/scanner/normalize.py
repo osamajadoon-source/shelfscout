@@ -168,6 +168,11 @@ def detect_country(title: str, text: str) -> str:
             return cs[0]
         if len(cs) > 1:
             return "Multiple"
+    # Last resort: the opening of the description says "in <Country>" for exactly one country.
+    cs = list(dict.fromkeys(NAME_TO_CANONICAL[m.group(1)] for m in _COUNTRY_RX.finditer(text[:600])
+                            if re.search(r"\bin (the )?$", text[max(0, m.start() - 8):m.start()])))
+    if len(cs) == 1:
+        return cs[0]
     return "Unspecified"
 
 
