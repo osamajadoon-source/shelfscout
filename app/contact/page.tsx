@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "Scholarship & admission help for students worldwide",
-  description: `One-to-one help with PhD funding, Master's and PhD scholarship applications, interview prep and Bachelor's admissions. ${SERVICE_FEE_USD} USD per request.`,
+  description: `We apply to the 10 best-matched Master's/PhD universities, projects or scholarships, or 5 best-matched Bachelor's programmes, for ${SERVICE_FEE_USD} USD.`,
   path: "/contact",
 });
 
@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold">Get help with your application</h1>
       <p className="mt-3 text-slate-700">
-        Students from any country can ask for personal help with funded PhDs, scholarships, interviews and university admissions.
+        Students from any country can have us shortlist and apply to the universities, projects and scholarships that best match their profile.
         Fill in the form and we&apos;ll get back to you as soon as possible.
       </p>
       <ul className="mt-4 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">

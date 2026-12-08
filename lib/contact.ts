@@ -2,27 +2,23 @@
 
 export const SERVICE_FEE_USD = Number(process.env.NEXT_PUBLIC_SERVICE_FEE_USD || 49);
 
-export type ServiceId = "phd-funding" | "scholarship-application" | "interview-prep" | "bachelors-admission" | "general";
+export type ServiceId = "postgrad-applications" | "bachelors-applications";
 
 export interface Service {
   id: ServiceId;
   label: string;
   blurb: string;
   paid: boolean;
-  /** Which academic profile block the form shows. "choose" = ask the student for their level. */
-  track: "postgrad" | "bachelors" | "choose" | "none";
+  /** Which academic profile block the form shows. */
+  track: "postgrad" | "bachelors";
 }
 
 export const SERVICES: Service[] = [
-  { id: "phd-funding", label: "PhD funding & admission", blurb: "Find funded PhD positions and supervisors, shape your proposal and outreach emails, and plan applications.", paid: true, track: "postgrad" },
-  { id: "scholarship-application", label: "Master's / PhD scholarship applications", blurb: "Shortlist scholarships that fit your profile and get your SOP, CV and essays reviewed.", paid: true, track: "postgrad" },
-  { id: "interview-prep", label: "Scholarship or admission interview prep", blurb: "A mock interview with feedback, plus likely questions for your programme or scholarship.", paid: true, track: "choose" },
-  { id: "bachelors-admission", label: "Bachelor's admission applications", blurb: "University shortlist, personal statement review and an application plan for undergraduate study abroad.", paid: true, track: "bachelors" },
-  { id: "general", label: "General question (free)", blurb: "A quick question about the site or a listing. No payment needed.", paid: false, track: "none" },
+  { id: "postgrad-applications", label: "Master's / PhD applications", blurb: "We find and apply to the 10 universities, research projects or scholarships that best match your profile.", paid: true, track: "postgrad" },
+  { id: "bachelors-applications", label: "Bachelor's university applications", blurb: "We find and apply to the 5 undergraduate programmes that best match your profile.", paid: true, track: "bachelors" },
 ];
 
 export const POSTGRAD_LEVELS = ["Master's", "PhD"] as const;
-export const INTERVIEW_LEVELS = ["Bachelor's", "Master's", "PhD"] as const;
 
 export const EDUCATION_LEVELS = [
   "High school / secondary (in progress)",
