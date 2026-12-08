@@ -1,6 +1,6 @@
 # ShelfScout
 
-Daily-updated directory of Master's and PhD scholarships, fellowships and funded doctoral positions, aggregated from 10 scholarship portals. Live at https://shelfscout.com.
+Daily-updated directory of Master's and PhD scholarships, fellowships and funded doctoral positions, aggregated from 10 scholarship portals. Live at https://useshelfscout.com.
 
 ```bash
 npm install

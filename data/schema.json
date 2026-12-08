@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://shelfscout.com/schema/scholarship.json",
+  "$id": "https://useshelfscout.com/schema/scholarship.json",
   "title": "ShelfScout scholarship record",
   "description": "One normalized scholarship. data/scholarships.json and data/archive.json are both JSON arrays of these records, sorted by date_added (newest first).",
   "type": "object",

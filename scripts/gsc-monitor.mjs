@@ -3,7 +3,7 @@
  * ShelfScout Search Console monitor. Zero dependencies (Node 20+).
  *
  *   GSC_SERVICE_ACCOUNT_JSON='{...}'  (or GSC_SERVICE_ACCOUNT_FILE=path/to/key.json)
- *   GSC_SITE=sc-domain:shelfscout.com   (default)
+ *   GSC_SITE=sc-domain:useshelfscout.com   (default)
  *   node scripts/gsc-monitor.mjs [--submit-sitemap] [--inspect url1,url2] [--days 7]
  *
  * Prints a Markdown report (sitemaps status, last N days of clicks/impressions/CTR/position
@@ -17,8 +17,8 @@ const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 
-const SITE = process.env.GSC_SITE || "sc-domain:shelfscout.com";
-const ORIGIN = process.env.SITE_ORIGIN || "https://shelfscout.com";
+const SITE = process.env.GSC_SITE || "sc-domain:useshelfscout.com";
+const ORIGIN = process.env.SITE_ORIGIN || "https://useshelfscout.com";
 const DAYS = Number(opt("--days", "7"));
 
 const keyJson = process.env.GSC_SERVICE_ACCOUNT_JSON || (process.env.GSC_SERVICE_ACCOUNT_FILE && readFileSync(process.env.GSC_SERVICE_ACCOUNT_FILE, "utf8"));

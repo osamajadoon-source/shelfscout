@@ -24,5 +24,5 @@ jobs:
       - name: Submit sitemap and write report to job summary
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-          GSC_SITE: sc-domain:shelfscout.com
+          GSC_SITE: sc-domain:useshelfscout.com
         run: node scripts/gsc-monitor.mjs --submit-sitemap ${{ github.event.inputs.inspect && format('--inspect {0}', github.event.inputs.inspect) || '' }}

@@ -1,5 +1,5 @@
 /** Site-wide SEO constants. Override the origin with NEXT_PUBLIC_SITE_URL for previews. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://shelfscout.com").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://useshelfscout.com").replace(/\/+$/, "");
 export const SITE_NAME = "ShelfScout";
 export const SITE_TAGLINE = "Daily Master's & PhD Scholarship Directory";
 export const SITE_DESCRIPTION =
