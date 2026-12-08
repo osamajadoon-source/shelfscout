@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "started_at": "2026-12-08T02:58:42+00:00",
+  "started_at": "2026-12-08T03:00:00+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -25,7 +25,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 3.6
+      "seconds": 4.5
     },
     {
       "source": "ScholarshipPortal",
@@ -39,7 +39,7 @@
         "https://www.scholarshipportal.com/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.scholarshipportal.com/scholarships",
         "https://www.mastersportal.com/scholarships/: HTTPError: 403 Client Error: Forbidden for url: https://www.mastersportal.com/scholarships/"
       ],
-      "seconds": 2.1
+      "seconds": 2.3
     },
     {
       "source": "EURAXESS",
@@ -52,20 +52,20 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.1
+      "seconds": 2.0
     },
     {
       "source": "DAAD",
-      "status": "empty",
+      "status": "error",
       "fetched": 0,
       "in_scope": 0,
       "new": 0,
       "merged": 0,
       "duplicate": 0,
       "notes": [
-        "listing fetched but no matching links (site may render with JavaScript or changed layout)"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&in"
       ],
-      "seconds": 2.1
+      "seconds": 0.5
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 4,
       "notes": [],
-      "seconds": 10.0
+      "seconds": 4.0
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -87,7 +87,7 @@
       "merged": 0,
       "duplicate": 199,
       "notes": [],
-      "seconds": 20.3
+      "seconds": 20.2
     },
     {
       "source": "IEFA",
@@ -122,7 +122,7 @@
       "merged": 0,
       "duplicate": 7,
       "notes": [],
-      "seconds": 7.5
+      "seconds": 7.3
     }
   ],
   "dropped_placeholders": 0,
@@ -130,6 +130,6 @@
   "expired": 0,
   "active_total": 210,
   "archive_total": 0,
-  "requests": 37,
-  "finished_at": "2026-12-08T02:59:46+00:00"
+  "requests": 36,
+  "finished_at": "2026-12-08T03:00:57+00:00"
 }
