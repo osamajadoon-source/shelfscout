@@ -4,6 +4,8 @@
   "name": "shelfscout",
   "compatibility_date": "2025-09-01",
   "workers_dev": true,
+  // Wrangler runs this before every deploy, so the Cloudflare "Build command" can stay empty.
+  "build": { "command": "npm run build:cf" },
   "assets": {
     "directory": "./out",
     // /contact -> contact.html, and unknown URLs get out/404.html with a 404 status

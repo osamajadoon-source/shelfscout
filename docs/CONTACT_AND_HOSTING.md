@@ -26,7 +26,7 @@ Vercel Hobby is for non-commercial use only. Cloudflare's free plan allows comme
 The repo has `wrangler.jsonc`, which serves the static export in `out/` as a Worker with static assets.
 
 1. Cloudflare dashboard > Workers & Pages > `shelfscout` > Settings > Build.
-2. Build command: `npm run build:cf`. Deploy command: `npx wrangler deploy`. Root directory: `/`.
+2. Build command: leave empty (wrangler.jsonc runs `npm run build:cf` itself). Deploy command: `npx wrangler deploy`. Root directory: `/`.
 3. Build variables: `NODE_VERSION=22`, `NEXT_PUBLIC_WEB3FORMS_KEY`, `NEXT_PUBLIC_STRIPE_PAYMENT_LINK`. These are read at build time, so redeploy after changing them.
 4. Push to `main` (or Deployments > Retry) and check the `*.workers.dev` URL, including `/contact` and `/sitemap.xml`.
 5. Custom domain: add `useshelfscout.com` to Cloudflare (Free plan), then in Namecheap set Nameservers to **Custom DNS** with the two Cloudflare nameservers. If Search Console was verified with a DNS TXT record, copy it into Cloudflare DNS first.
