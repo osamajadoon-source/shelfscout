@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Explorer } from "@/components/Explorer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { homePageGraph } from "@/lib/seo/jsonld";
 import { ScholarshipGrid } from "@/components/ScholarshipCard";
 import { formatDate } from "@/components/DeadlineBadge";
 import { DEGREE_HUBS, FUNDING_HUBS, getActiveScholarships, getCountries, getLatestBatch, toExplorerItems } from "@/lib/data";
@@ -11,6 +13,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={homePageGraph(all)} />
       <section className="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 px-6 py-12 text-white sm:px-10">
         <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl">
           New Master&apos;s &amp; PhD scholarships, every day

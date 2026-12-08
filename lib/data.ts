@@ -66,7 +66,7 @@ export const getByFunding = (slug: string) =>
 export function getCountries(): { slug: string; name: string; count: number }[] {
   const map = new Map<string, { name: string; count: number }>();
   for (const s of getAllScholarships()) {
-    if (s.host_country === "Unspecified") continue;
+    if (s.host_country === "Unspecified" || s.host_country === "Multiple") continue;
     const slug = slugify(s.host_country);
     const cur = map.get(slug) ?? { name: s.host_country, count: 0 };
     if (!isExpired(s)) cur.count++;

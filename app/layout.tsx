@@ -1,16 +1,10 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SITE_URL } from "@/lib/data";
+import { rootMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: "ShelfScout — Daily Master's & PhD Scholarships", template: "%s | ShelfScout" },
-  description:
-    "New Master's and PhD scholarships, fellowships and funded doctoral positions every day, collected from 10 leading scholarship portals.",
-  applicationName: "ShelfScout",
-};
+export const metadata = rootMetadata;
 
 export const viewport: Viewport = { themeColor: "#1d5fd6", width: "device-width", initialScale: 1 };
 

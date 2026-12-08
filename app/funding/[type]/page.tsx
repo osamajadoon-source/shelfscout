@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { type } = await params;
   const hub = FUNDING_HUBS[type];
   if (!hub) return {};
-  return hubMetadata({ kind: "funding", slug: type, title: `${hub.heading} (Updated Daily)`, description: intro(hub.label), count: getByFunding(type).length });
+  return hubMetadata({ kind: "funding", slug: type, title: hub.heading, description: intro(hub.label), count: getByFunding(type).length });
 }
 
 export default async function FundingHubPage({ params }: Props) {
@@ -26,6 +26,7 @@ export default async function FundingHubPage({ params }: Props) {
   return (
     <HubPage
       heading={hub.heading}
+      path={`/funding/${type}`}
       intro={intro(hub.label)}
       items={getByFunding(type)}
       crumbs={[{ name: "Home", href: "/" }, { name: hub.label }]}

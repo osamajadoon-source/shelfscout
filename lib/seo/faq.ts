@@ -14,7 +14,8 @@ export interface FaqItem {
 export function scholarshipFaqs(s: Scholarship): FaqItem[] {
   const natRaw = listText(s.eligible_nationalities, "");
   const nat = /^all nationalities$/i.test(natRaw) ? "any country" : natRaw;
-  const disc = listText(s.discipline, "");
+  const discRaw = listText(s.discipline, "");
+  const disc = /^any( discipline)?$/i.test(discRaw) ? "" : discRaw;
   const faqs: FaqItem[] = [
     {
       question: `Who is eligible for the ${s.title}?`,
