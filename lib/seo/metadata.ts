@@ -91,11 +91,12 @@ export const hubPath = (h: Pick<HubMetaInput, "kind" | "slug">) => `/${h.kind}/$
 
 /**
  * generateMetadata for /degree/[level], /funding/[type], /country/[country].
- * Adds count + cycle year to the title (long-tail intent), and noindexes empty hubs so thin
+ * Adds the cycle year to the title when missing (long-tail intent), and noindexes empty hubs so thin
  * pages don't dilute the site until they have listings.
  */
 export function hubMetadata(h: HubMetaInput): Metadata {
-  const title = h.count > 0 ? `${h.count} ${h.title} ${cycle()}, Updated Daily` : `${h.title} ${cycle()}`;
+  // Use the page's own title; add the cycle year only if the page didn't include a year.
+  const title = /\b20\d\d\b/.test(h.title) ? h.title : `${h.title} ${cycle()}`;
   const description =
     h.description ||
     `Browse ${h.count} open ${h.title.toLowerCase()} for Master's and PhD study, checked daily across 10 official portals. See funding, eligibility and deadlines, then apply on the official source.`;
