@@ -180,13 +180,14 @@ INSTITUTION_PATTERNS = [
 ]
 _NOT_INSTITUTION = re.compile(
     r"\b(scholarships?|fellowships?|funded|tips?|unrestricted|grants?|award|program(me)?s?|international|"
-    r"top|new|graduate school|apply|deadline|open|call|global|master'?s|masters|ph\\.?d|mba|doctoral)\b", re.I)
+    r"top|new|graduate school|apply|deadline|open|call|global|master'?s|masters|ph\.?d|mba|doctoral)\b", re.I)
 
 
 def detect_institution(title: str, text: str) -> str:
     for s in (title, text[:1500]):
-        for rx in INSTITUTION_PATTERNS:
-            for m in rx.finditer(s):
+        matches = sorted((m for rx in INSTITUTION_PATTERNS for m in rx.finditer(s)), key=lambda m: m.start())
+        for m in matches:
+            if True:
                 inst = clean_text(m.group(1)).strip(" ,.-")
                 inst = re.sub(r"^(At|The|In|For|And|With|By|Of)\s+", "", inst)
                 bad = _NOT_INSTITUTION.search(inst)
