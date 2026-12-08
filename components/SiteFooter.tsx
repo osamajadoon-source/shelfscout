@@ -34,6 +34,7 @@ export function SiteFooter() {
             A daily-updated directory of Master&apos;s and PhD scholarships, fellowships and funded doctoral positions,
             gathered from 10 major scholarship portals. Always confirm details on the official source before applying.
           </p>
+          <p className="mt-3"><Link className="font-medium text-brand-700 hover:underline" href="/contact">Get help with your application</Link></p>
           <p className="mt-3">© {new Date().getUTCFullYear()} ShelfScout</p>
         </div>
       </div>

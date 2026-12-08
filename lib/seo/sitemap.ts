@@ -29,6 +29,7 @@ export function sitemapEntries(segment: SitemapSegment): SitemapEntry[] {
   switch (segment) {
     case "pages": {
       const out: SitemapEntry[] = [{ loc: absoluteUrl("/"), lastmod: newest(active), changefreq: "daily", priority: 1 }];
+      out.push({ loc: absoluteUrl("/contact"), changefreq: "monthly", priority: 0.6 });
       for (const d of Object.keys(DEGREE_HUBS) as Array<keyof typeof DEGREE_HUBS>) {
         const items = getByDegree(d);
         if (items.length) out.push({ loc: absoluteUrl(`/degree/${d}`), lastmod: newest(items), changefreq: "daily", priority: 0.9 });
