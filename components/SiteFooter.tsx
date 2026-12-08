@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { DEGREE_HUBS, FUNDING_HUBS, getCountries } from "@/lib/data";
+
+export function SiteFooter() {
+  const countries = getCountries().slice(0, 12);
+  return (
+    <footer className="mt-16 border-t border-slate-200 bg-white text-sm">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+        <div>
+          <h2 className="mb-2 font-semibold">By degree</h2>
+          <ul className="space-y-1">
+            {Object.entries(DEGREE_HUBS).map(([k, v]) => (
+              <li key={k}><Link className="text-slate-600 hover:text-brand-700 hover:underline" href={`/degree/${k}`}>{v.heading}</Link></li>
+            ))}
+          </ul>
+          <h2 className="mt-4 mb-2 font-semibold">By funding</h2>
+          <ul className="space-y-1">
+            {Object.entries(FUNDING_HUBS).map(([k, v]) => (
+              <li key={k}><Link className="text-slate-600 hover:text-brand-700 hover:underline" href={`/funding/${k}`}>{v.label}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-2 font-semibold">By country</h2>
+          <ul className="grid grid-cols-2 gap-1">
+            {countries.map((c) => (
+              <li key={c.slug}><Link className="text-slate-600 hover:text-brand-700 hover:underline" href={`/country/${c.slug}`}>{c.name}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div className="text-slate-600">
+          <p className="font-semibold text-slate-900">ShelfScout</p>
+          <p className="mt-2">
+            A daily-updated directory of Master&apos;s and PhD scholarships, fellowships and funded doctoral positions,
+            gathered from 10 major scholarship portals. Always confirm details on the official source before applying.
+          </p>
+          <p className="mt-3">© {new Date().getUTCFullYear()} ShelfScout</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

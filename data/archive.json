@@ -1,0 +1,19 @@
+[
+  {
+    "id": "d0696f3d391c98c4211680e8c81dd313b9cf415dd8d276dee63864b6b1e32bbb",
+    "slug": "example-expired-phd-scholarship-in-data-science",
+    "title": "Example Expired PhD Scholarship in Data Science",
+    "degree_level": "PhD",
+    "host_country": "Netherlands",
+    "institution": "Example University",
+    "funding_type": "Fully Funded",
+    "deadline": "2026-11-01",
+    "eligible_nationalities": "All nationalities",
+    "discipline": "Computer Science",
+    "summary": "A sample expired listing used to test the archive flow. Expired pages stay live with a banner pointing to the current cycle so search engines keep the URL. Replace with real data once the scanner runs.",
+    "source_name": "EURAXESS",
+    "source_url": "https://euraxess.ec.europa.eu/jobs/search",
+    "date_added": "2026-09-15",
+    "status": "expired"
+  }
+]
