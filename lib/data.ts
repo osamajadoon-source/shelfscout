@@ -6,7 +6,7 @@ import type { ExplorerItem } from "@/components/Explorer";
 
 export { daysUntil, slugify, todayISO };
 
-export const SITE_URL = "https://shelfscout.com";
+export const SITE_URL = "https://useshelfscout.com";
 
 const active = activeJson as Scholarship[];
 const archived = archiveJson as Scholarship[];

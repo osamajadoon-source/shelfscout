@@ -1,6 +1,6 @@
 # ShelfScout architecture
 
-ShelfScout (https://shelfscout.com) is a statically generated Next.js 16 (App Router) + Tailwind CSS 4 site.
+ShelfScout (https://useshelfscout.com) is a statically generated Next.js 16 (App Router) + Tailwind CSS 4 site.
 All content comes from JSON files in `data/`, committed to the repo. A daily GitHub Actions scan rewrites
 those files and commits to `main`, which triggers a fresh Vercel deploy. No database, no runtime API.
 
@@ -65,5 +65,5 @@ computed at build time, so the daily data commit keeps them accurate. Expired sc
 
 ## Deploy
 
-Connect the repo to Vercel (framework preset: Next.js, no env vars needed) and point `shelfscout.com` at it.
+Connect the repo to Vercel (framework preset: Next.js, no env vars needed) and point `useshelfscout.com` at it.
 Each push to `main` (including the scanner's daily commit) redeploys.
