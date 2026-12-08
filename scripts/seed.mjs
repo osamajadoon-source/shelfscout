@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
 export const makeId = (title, institutionOrUrl) =>
   createHash("sha256").update(`${norm(title)}|${norm(institutionOrUrl)}`).digest("hex");
-const slugify = (s) => norm(s).normalize("NFKD").replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").slice(0, 80);
+const slugify = (s) => norm(s.replace(/['’]/g, "").replace(/ł/g, "l").replace(/ø/g, "o").replace(/ß/g, "ss").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")).normalize("NFKD").replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").slice(0, 80);
 
 const rec = (r) => ({ id: makeId(r.title, r.institution || r.source_url), slug: slugify(r.title), ...r });
 
