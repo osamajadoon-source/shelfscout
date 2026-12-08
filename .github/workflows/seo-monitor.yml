@@ -1,0 +1,28 @@
+name: SEO monitor (Search Console)
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC, after the 02:00 data scan has deployed
+  workflow_dispatch:
+    inputs:
+      inspect:
+        description: "Comma-separated URLs to inspect (optional)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Submit sitemap and write report to job summary
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE: sc-domain:shelfscout.com
+        run: node scripts/gsc-monitor.mjs --submit-sitemap ${{ github.event.inputs.inspect && format('--inspect {0}', github.event.inputs.inspect) || '' }}
