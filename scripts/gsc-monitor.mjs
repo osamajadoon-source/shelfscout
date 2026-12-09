@@ -61,11 +61,27 @@ md(`Property: \`${SITE}\``);
 
 if (flag("--submit-sitemap")) {
   const feed = encodeURIComponent(`${ORIGIN}/sitemap.xml`);
-  await api("PUT", `${WM}/sites/${site}/sitemaps/${feed}`);
-  md(`\nSubmitted ${ORIGIN}/sitemap.xml`);
+  try {
+    await api("PUT", `${WM}/sites/${site}/sitemaps/${feed}`);
+    md(`\nSubmitted ${ORIGIN}/sitemap.xml`);
+  } catch (e) {
+    if (!String(e.message).includes(": 403 ")) throw e;
+    // Submitting needs Owner/Full permission; reading only needs Restricted. Don't fail the run.
+    console.log(`::warning::Sitemap not submitted: ${key.client_email} lacks Owner/Full permission on ${SITE}. Add it in Search Console > Settings > Users and permissions.`);
+    md(`\nSitemap not submitted: service account lacks Owner/Full permission on \`${SITE}\`.`);
+  }
 }
 
-const sm = await api("GET", `${WM}/sites/${site}/sitemaps`);
+let sm;
+try {
+  sm = await api("GET", `${WM}/sites/${site}/sitemaps`);
+} catch (e) {
+  if (!String(e.message).includes(": 403 ")) throw e;
+  const msg = `GSC monitor skipped: ${key.client_email} has no access to ${SITE}. Add it as a user (Full) in Search Console > Settings > Users and permissions (see docs/seo/search-console-setup.md).`;
+  console.log(`::warning::${msg}`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${out.join("\n")}\n\n${msg}\n`);
+  process.exit(0);
+}
 md("\n## Sitemaps\n\n| Sitemap | Last downloaded | Errors | Warnings | Submitted URLs |\n|---|---|---|---|---|");
 for (const s of sm.sitemap || []) {
   const submitted = (s.contents || []).reduce((n, c) => n + Number(c.submitted || 0), 0);
