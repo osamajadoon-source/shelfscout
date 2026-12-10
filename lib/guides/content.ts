@@ -143,6 +143,7 @@ const erasmusMundus: Guide = {
     moreHref: "/funding/fully-funded",
     moreLabel: "See all fully funded Master's programmes",
   },
+  showFields: true,
   related: [
     { href: "/funding/fully-funded", label: "Fully funded Master's & PhD scholarships" },
     { href: "/degree/masters", label: "All Master's scholarships" },

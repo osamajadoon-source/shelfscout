@@ -35,6 +35,8 @@ export interface Guide {
   faqs: FaqItem[];
   /** Live listings embedded in the guide, filtered from data/*.json at build time. */
   listings?: { heading: string; filter: (s: Scholarship) => boolean; limit: number; moreHref: string; moreLabel: string };
+  /** Show links to every indexed field-of-study hub. */
+  showFields?: boolean;
   /** Hubs and guides to link at the end. */
   related: { href: string; label: string }[];
   /** Official sources the facts were checked against. */

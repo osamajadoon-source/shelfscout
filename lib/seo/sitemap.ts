@@ -2,10 +2,11 @@
  * Segmented XML sitemaps. /sitemap.xml is an index pointing at /sitemaps/<segment>.xml.
  * Everything is derived from data/*.json at build time, so each daily data commit refreshes it.
  */
-import { DEGREE_HUBS, FUNDING_HUBS, getActiveScholarships, getAllScholarships, getByDegree, getByFunding, getCountries, getByCountry, isExpired } from "@/lib/data";
+import { DEGREE_HUBS, FIELD_HUB_MIN, FUNDING_HUBS, getByField, getFields, getActiveScholarships, getAllScholarships, getByDegree, getByFunding, getCountries, getByCountry, isExpired } from "@/lib/data";
 import type { Scholarship } from "@/lib/types";
 import { absoluteUrl } from "./config";
 import { GUIDES, guidePath } from "@/lib/guides";
+import { isIndexable } from "./quality";
 
 export interface SitemapEntry {
   loc: string;
@@ -27,6 +28,7 @@ const page = (s: Scholarship, expired: boolean): SitemapEntry => ({
 
 export function sitemapEntries(segment: SitemapSegment): SitemapEntry[] {
   const active = getActiveScholarships();
+  const indexable = active.filter(isIndexable);
   switch (segment) {
     case "pages": {
       const out: SitemapEntry[] = [{ loc: absoluteUrl("/"), lastmod: newest(active), changefreq: "daily", priority: 1 }];
@@ -42,19 +44,22 @@ export function sitemapEntries(segment: SitemapSegment): SitemapEntry[] {
         const items = getByFunding(f);
         if (items.length) out.push({ loc: absoluteUrl(`/funding/${f}`), lastmod: newest(items), changefreq: "daily", priority: 0.9 });
       }
+      for (const f of getFields()) {
+        if (f.count >= FIELD_HUB_MIN) out.push({ loc: absoluteUrl(`/field/${f.slug}`), lastmod: newest(getByField(f.slug)), changefreq: "daily", priority: 0.8 });
+      }
       for (const c of getCountries()) {
         if (c.count > 0) out.push({ loc: absoluteUrl(`/country/${c.slug}`), lastmod: newest(getByCountry(c.slug)), changefreq: "daily", priority: 0.7 });
       }
       return out;
     }
     case "scholarships-phd":
-      return active.filter((s) => s.degree_level === "PhD").map((s) => page(s, false));
+      return indexable.filter((s) => s.degree_level === "PhD").map((s) => page(s, false));
     case "scholarships-masters":
-      return active.filter((s) => s.degree_level === "Master's").map((s) => page(s, false));
+      return indexable.filter((s) => s.degree_level === "Master's").map((s) => page(s, false));
     case "scholarships-masters-phd":
-      return active.filter((s) => s.degree_level === "Master's / PhD").map((s) => page(s, false));
+      return indexable.filter((s) => s.degree_level === "Master's / PhD").map((s) => page(s, false));
     case "archive":
-      return getAllScholarships().filter((s) => isExpired(s)).map((s) => page(s, true));
+      return getAllScholarships().filter((s) => isExpired(s) && isIndexable(s)).map((s) => page(s, true));
   }
 }
 

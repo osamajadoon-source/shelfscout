@@ -23,4 +23,11 @@ export interface Scholarship {
   date_added: string; // "YYYY-MM-DD"
   status: "active" | "expired";
   also_listed_on?: { source_name: string; source_url: string }[];
+  // Optional facts from the programme's own website / EU record (scanner/enrich.py). Never invented.
+  acronym?: string;
+  project_url?: string;
+  about?: string; // short quote from the programme site, shown attributed
+  ects?: 60 | 90 | 120;
+  duration_months?: 12 | 18 | 24;
+  details_checked?: string; // YYYY-MM-DD
 }

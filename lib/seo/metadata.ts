@@ -3,6 +3,7 @@ import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, 
 import type { Scholarship } from "@/lib/types";
 import { isExpired } from "@/lib/data";
 import { clip, countryText, deadlineText, isRolling } from "./utils";
+import { isIndexable } from "./quality";
 
 interface PageMetaInput {
   title: string; // without the brand suffix
@@ -57,29 +58,34 @@ export function pageMetadata(p: PageMetaInput): Metadata {
   };
 }
 
-/** generateMetadata for /scholarships/[slug]. Expired pages stay indexable (they keep SEO equity). */
+/** generateMetadata for /scholarships/[slug]. Indexable only with enough real detail (lib/seo/quality.ts). */
 export function scholarshipMetadata(s: Scholarship): Metadata {
   const where = countryText(s.host_country);
   const deadline = isRolling(s) ? "Rolling deadline" : `Deadline ${deadlineText(s)}`;
   const prefix = isExpired(s) ? "Expired: " : "";
   const tail = where && where !== "multiple countries" ? ` (${s.degree_level}, ${where})` : ` (${s.degree_level})`;
-  const full = `${prefix}${s.title}${tail}`;
+  const name = s.acronym && !s.title.toLowerCase().includes(s.acronym.toLowerCase()) ? `${s.title} (${s.acronym})` : s.title;
+  const full = `${prefix}${name}${tail}`;
   return pageMetadata({
     // Keep under ~60 chars: drop the (degree, country) tail before truncating the name itself.
     title: full.length <= 60 ? full : clip(`${prefix}${s.title}`, 60),
-    description: `${s.funding_type} ${s.degree_level} scholarship at ${s.institution}${where ? `, ${where}` : ""}. ${deadline}. ${s.summary}`,
+    description: s.about
+      ? `${s.funding_type} ${s.degree_level}${s.duration_months ? `, ${s.duration_months} months` : ""}. ${s.about}`
+      : `${s.funding_type} ${s.degree_level} scholarship at ${s.institution}${where ? `, ${where}` : ""}. ${deadline}. ${s.summary}`,
     path: `/scholarships/${s.slug}`,
     type: "article",
     publishedTime: s.date_added,
+    noindex: !isIndexable(s),
   });
 }
 
 export interface HubMetaInput {
-  kind: "degree" | "funding" | "country";
+  kind: "degree" | "funding" | "country" | "field";
   slug: string;
   title: string; // e.g. "PhD Scholarships" or "Scholarships in Germany"
   description?: string;
   count: number; // active listings on the hub
+  noindex?: boolean; // force noindex (e.g. a field hub with too few listings)
 }
 
 const year = () => new Date().getUTCFullYear();
@@ -100,5 +106,5 @@ export function hubMetadata(h: HubMetaInput): Metadata {
   const description =
     h.description ||
     `Browse ${h.count} open ${h.title.toLowerCase()} for Master's and PhD study, checked daily across 10 official portals. See funding, eligibility and deadlines, then apply on the official source.`;
-  return pageMetadata({ title, description, path: hubPath(h), noindex: h.count === 0 });
+  return pageMetadata({ title, description, path: hubPath(h), noindex: h.noindex || h.count === 0 });
 }

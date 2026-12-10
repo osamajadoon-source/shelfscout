@@ -1,6 +1,7 @@
 """The 10 target portals. Each adapter only fetches URLs that robots.txt allows."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from bs4 import BeautifulSoup
@@ -29,8 +30,15 @@ class ErasmusCatalogueSource(HtmlListSource):
                 title = clean_text(prog.get_text(" "))
                 if len(title) < 5 or any(i.url == prog["href"] for i in res.items):
                     continue
+                hints = dict(self.hints)
+                # "MAIA - Project overview" -> acronym "MAIA"; the link is the EU project record.
+                acronym = re.sub(r"\s*-\s*Project overview\s*$", "", clean_text(details.get_text(" ")), flags=re.I)
+                if 2 <= len(acronym) <= 30 and acronym.lower() != title.lower():
+                    hints["acronym"] = acronym
+                if details["href"].startswith("https://erasmus-plus.ec.europa.eu/"):
+                    hints["project_url"] = details["href"].strip()
                 res.items.append(RawItem(self.name, title, prog["href"].strip(),
-                                         "Erasmus Mundus Joint Master scholarship programme.", dict(self.hints)))
+                                         "Erasmus Mundus Joint Master scholarship programme.", hints))
                 if len(res.items) >= self.max_items:
                     break
         if not res.items:

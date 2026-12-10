@@ -10,6 +10,8 @@
 | `/robots.txt` (search + AI crawlers allowed) | `app/robots.ts` |
 | `/llms.txt`, `/llms-full.txt` | `lib/seo/llms.ts`, `app/llms*.txt/` |
 | Editorial guides (`/guides`, `/guides/[slug]`), Article JSON-LD | `lib/guides/*`, `app/guides/`, `guidePageGraph` in `lib/seo/jsonld.ts` |
+| Listing index rule (index only with enough real detail) | `lib/seo/quality.ts` |
+| Field-of-study hubs `/field/[slug]` (indexed at 3+ listings) | `app/field/`, `getFields` in `lib/data.ts` |
 | Keyword and content plan | `docs/seo/content-plan.md` |
 | Search Console report + sitemap submit | `scripts/gsc-monitor.mjs`, `.github/workflows/seo-monitor.yml` |
 | Domain, DNS TXT, OAuth/service account steps | `docs/seo/search-console-setup.md` |

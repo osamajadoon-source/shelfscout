@@ -122,6 +122,7 @@ class Store:
     def add(self, rec: dict, regenerate_summary) -> str:
         """Insert or merge. Returns 'new', 'merged' or 'duplicate'."""
         if rec["id"] in self.ids or rec["source_url"] in self.urls:
+            self._backfill(rec)
             return "duplicate"
         for existing in self.active:
             if similar(existing, rec):
@@ -135,6 +136,15 @@ class Store:
         self.slugs.add(rec["slug"])
         self.urls.add(rec["source_url"])
         return "new"
+
+    def _backfill(self, rec: dict) -> None:
+        """Copy optional facts (acronym, project link) a portal now gives onto the saved record."""
+        for r in self.active + self.archive:
+            if r["id"] == rec["id"] or r["source_url"] == rec["source_url"]:
+                for k in ("acronym", "project_url"):
+                    if rec.get(k) and not r.get(k):
+                        r[k] = rec[k]
+                return
 
     def refresh_countries(self, regenerate_summary) -> int:
         """Re-run country detection on saved records whose country is still unknown.

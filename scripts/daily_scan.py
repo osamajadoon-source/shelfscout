@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from scanner.enrich import enrich_programmes  # noqa: E402
 from scanner.http import Fetcher  # noqa: E402
 from scanner.normalize import build_summary, normalize  # noqa: E402
 from scanner.sources import SOURCES  # noqa: E402
@@ -72,6 +73,9 @@ def main() -> int:
                  "; ".join(entry["notes"][:2]))
 
     countries_refreshed = store.refresh_countries(build_summary)
+    if not only or "Erasmus Mundus Catalogue" in only:
+        report["programme_pages"] = enrich_programmes(store.active, fetcher, today)
+        log.info("programme pages: %s", report["programme_pages"])
     expired = store.expire(today)
     report.update({"new": total_new, "expired": expired, "countries_refreshed": countries_refreshed, "active_total": len(store.active),
                    "archive_total": len(store.archive), "requests": fetcher.requests_made,

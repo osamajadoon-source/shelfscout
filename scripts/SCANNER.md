@@ -37,3 +37,7 @@ pip install -r scripts/requirements-scan.txt
 python -m pytest -q scripts/tests
 python scripts/daily_scan.py --only "Scholars4Dev,DAAD" --dry-run
 ```
+
+## Programme-page enrichment
+
+`scanner/enrich.py` visits each Erasmus Mundus programme's own homepage once every 30 days (robots.txt respected, max 20 minutes per run) and stores only facts found there: `about` (meta description or first real paragraph, clipped to ~300 chars, shown attributed), `ects`/`duration_months` (only when exactly one of 60/90/120 ECTS is named) and `details_checked`. The catalogue adapter also keeps `acronym` and `project_url`. Listing pages are indexed only when they have enough real detail (`lib/seo/quality.ts`), so this step is what gets Erasmus Mundus pages indexed.
