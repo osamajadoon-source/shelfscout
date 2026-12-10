@@ -35,7 +35,7 @@ export function SiteFooter() {
             gathered from 10 major scholarship portals. Always confirm details on the official source before applying.
           </p>
           <p className="mt-3"><Link className="font-medium text-brand-700 hover:underline" href="/contact">Get help with your application</Link></p>
-          <p className="mt-3">© {new Date().getUTCFullYear()} ShelfScout</p>
+          <p className="mt-3">© {new Date().getUTCFullYear()} ShelfScout · <Link className="hover:text-brand-700 hover:underline" href="/license">License (CC BY 4.0)</Link></p>
         </div>
       </div>
     </footer>
