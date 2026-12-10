@@ -2,6 +2,7 @@
 /**
  * ShelfScout Search Console monitor. Zero dependencies (Node 20+).
  *
+ *   GSC_OAUTH_CLIENT_ID / GSC_OAUTH_CLIENT_SECRET / GSC_OAUTH_REFRESH_TOKEN  (your own Google account), or
  *   GSC_SERVICE_ACCOUNT_JSON='{...}'  (or GSC_SERVICE_ACCOUNT_FILE=path/to/key.json)
  *   GSC_SITE=sc-domain:useshelfscout.com   (default)
  *   node scripts/gsc-monitor.mjs [--submit-sitemap] [--inspect url1,url2] [--days 7]
@@ -22,25 +23,29 @@ const ORIGIN = process.env.SITE_ORIGIN || "https://useshelfscout.com";
 const DAYS = Number(opt("--days", "7"));
 
 const keyJson = process.env.GSC_SERVICE_ACCOUNT_JSON || (process.env.GSC_SERVICE_ACCOUNT_FILE && readFileSync(process.env.GSC_SERVICE_ACCOUNT_FILE, "utf8"));
-if (!keyJson) {
-  console.log("GSC monitor skipped: set GSC_SERVICE_ACCOUNT_JSON or GSC_SERVICE_ACCOUNT_FILE (see docs/seo/search-console-setup.md).");
+// OAuth with your own Google account (preferred: Search Console often rejects new service accounts with "email not found").
+const oauth = process.env.GSC_OAUTH_REFRESH_TOKEN && process.env.GSC_OAUTH_CLIENT_ID && process.env.GSC_OAUTH_CLIENT_SECRET;
+if (!oauth && !keyJson) {
+  console.log("GSC monitor skipped: set GSC_OAUTH_CLIENT_ID/GSC_OAUTH_CLIENT_SECRET/GSC_OAUTH_REFRESH_TOKEN or GSC_SERVICE_ACCOUNT_JSON (see docs/seo/search-console-setup.md).");
   process.exit(0);
 }
-const key = JSON.parse(keyJson);
+const key = oauth ? { client_email: "your Google account" } : JSON.parse(keyJson);
 
 const b64u = (b) => Buffer.from(b).toString("base64url");
+async function fetchToken(body) {
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(body) });
+  if (!r.ok) throw new Error(`token: ${r.status} ${await r.text()}`);
+  return (await r.json()).access_token;
+}
 async function accessToken() {
+  if (oauth) {
+    return fetchToken({ grant_type: "refresh_token", refresh_token: process.env.GSC_OAUTH_REFRESH_TOKEN, client_id: process.env.GSC_OAUTH_CLIENT_ID, client_secret: process.env.GSC_OAUTH_CLIENT_SECRET });
+  }
   const now = Math.floor(Date.now() / 1000);
   const head = b64u(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claim = b64u(JSON.stringify({ iss: key.client_email, scope: "https://www.googleapis.com/auth/webmasters", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
   const sig = createSign("RSA-SHA256").update(`${head}.${claim}`).sign(key.private_key, "base64url");
-  const r = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${claim}.${sig}` }),
-  });
-  if (!r.ok) throw new Error(`token: ${r.status} ${await r.text()}`);
-  return (await r.json()).access_token;
+  return fetchToken({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${claim}.${sig}` });
 }
 
 const token = await accessToken();

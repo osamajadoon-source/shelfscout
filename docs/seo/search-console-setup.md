@@ -36,6 +36,23 @@ Optional HTML-tag fallback: set `GOOGLE_SITE_VERIFICATION=<token>` in Vercel; `r
 
 ## 3. API access for the monitoring script and an MCP server
 
+### Option A (recommended): OAuth with your own Google account
+
+Since April 2026 Search Console often rejects newly created service accounts with "email not found", so the monitor can use your own (owner) Google account instead. Use the same Google Cloud project; the Search Console API must be enabled.
+
+1. Google Cloud console → **Google Auth Platform** (formerly OAuth consent screen) → **Get started**: app name `ShelfScout monitor`, your email, audience **External**, finish.
+2. **Audience** → **Publish app** → confirm. (In "Testing" mode the token stops working after 7 days. Google may show an "unverified app" warning later; that is fine for your own account.)
+3. **Clients** → **Create client** → type **Web application** → under *Authorized redirect URIs* add `https://developers.google.com/oauthplayground` → Create. Copy the **Client ID** and **Client secret**.
+4. Open <https://developers.google.com/oauthplayground> → gear icon (top right) → tick **Use your own OAuth credentials** → paste the Client ID and secret.
+5. In the left box "Input your own scopes", type `https://www.googleapis.com/auth/webmasters` → **Authorize APIs** → sign in with the Google account that owns the Search Console property → Continue (click *Advanced → Go to ShelfScout monitor* if warned).
+6. Click **Exchange authorization code for tokens**. Copy the **Refresh token**.
+7. GitHub repo → **Settings → Secrets and variables → Actions** → add three secrets: `GSC_OAUTH_CLIENT_ID`, `GSC_OAUTH_CLIENT_SECRET`, `GSC_OAUTH_REFRESH_TOKEN`.
+8. Actions → **SEO monitor (Search Console)** → **Run workflow** to test.
+
+When these are set they take priority over `GSC_SERVICE_ACCOUNT_JSON`.
+
+### Option B: service account
+
 Service account (recommended: no browser login needed in CI):
 
 1. <https://console.cloud.google.com/> → create project `shelfscout-seo`.
