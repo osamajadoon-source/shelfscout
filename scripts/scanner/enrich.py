@@ -27,12 +27,20 @@ RECHECK_DAYS = 30
 MAX_SECONDS = 20 * 60  # keep the daily job well inside its 45-minute limit
 ECTS_TO_MONTHS = {60: 12, 90: 18, 120: 24}
 _ECTS_RX = re.compile(r"\b(60|90|120)\s*(?:ECTS|European Credit|credits?\b)", re.I)
-_JUNK_RX = re.compile(r"cookie|javascript|wordpress|just another|lorem ipsum|coming soon|page not found|"
-                      r"\blog ?in\b|\bsign ?in\b|\b40[34]\b|access denied|under construction", re.I)
+_JUNK_RX = re.compile(
+    r"cookie|javascript|wordpress|just another|lorem ipsum|coming soon|page not found|"
+    r"\blog ?in\b|\bsign ?in\b|\b40[34]\b|access denied|under construction|"
+    r"views and opinions expressed|replace this text|summary of the article|excerpt|"  # EU disclaimer, CMS placeholders
+    r"â€|Ã|Â\s|\sâ\s",  # mojibake from a wrong page encoding
+    re.I)
+# News posts and street addresses are real text but say nothing about the programme.
+_NEWSY_RX = re.compile(r"^(on|at the end of|dr\.?|prof\.?)\s|\bscholar visit\b|\bcame to\b|\bpaper\b.*\bavailable online\b", re.I)
+_ADDRESS_RX = re.compile(r"\b\d{4,5}\b.*\b(street|str\.|pasealekua|avenue|av\.|road|rue|via|calle|platz)\b|"
+                         r"\b(street|pasealekua|avenue|rue|via|calle)\b.*\b\d{4,5}\b", re.I)
 
 
 def clip(text: str, limit: int = 300) -> str:
-    text = clean_text(text)
+    text = _tidy(text)
     if len(text) <= limit:
         return text
     cut = text[:limit]
@@ -42,11 +50,25 @@ def clip(text: str, limit: int = 300) -> str:
     return cut[: cut.rfind(" ")].rstrip(",;:-") + "…"
 
 
+def _tidy(text: str) -> str:
+    return clean_text(text.replace("\u00ad", "").replace("\u200b", ""))
+
+
 def _usable(text: str, title: str) -> bool:
-    t = clean_text(text)
-    if len(t) < 60 or _JUNK_RX.search(t):
+    t = _tidy(text)
+    if len(t) < 80 or len(t.split()) < 12:
+        return False  # too short to say anything beyond the title
+    if _JUNK_RX.search(t) or _NEWSY_RX.search(t) or _ADDRESS_RX.search(t):
         return False
-    return t.lower().strip(" .") != title.lower().strip(" .")
+    words = t.split()
+    if sum(1 for w in words if w.isupper() and len(w) > 1) > len(words) / 3:
+        return False  # menu or heading soup
+    if re.search(r"\d[A-Z][a-z]", t):
+        return False  # counters glued to menu labels ("0Universities")
+    trigrams = [" ".join(words[i:i + 3]).lower() for i in range(len(words) - 2)]
+    if len(trigrams) != len(set(trigrams)) and len(re.findall(r"[.,;:!?]", t)) < 2:
+        return False  # repeated phrases with no punctuation: navigation text, not a description
+    return title.lower().strip(" .") not in t.lower() or len(t) > len(title) + 60
 
 
 def extract_about(soup: BeautifulSoup, title: str) -> str | None:
@@ -69,6 +91,17 @@ def extract_about(soup: BeautifulSoup, title: str) -> str | None:
 def extract_ects(text: str) -> int | None:
     found = {int(m.group(1)) for m in _ECTS_RX.finditer(text)}
     return found.pop() if len(found) == 1 else None
+
+
+def prune_stale_about(records: list[dict]) -> int:
+    """Drop saved descriptions that fail the current quality rules (e.g. after the rules tighten)."""
+    dropped = 0
+    for r in records:
+        if r.get("about") and not _usable(r["about"], r["title"]):
+            del r["about"]
+            r.pop("details_checked", None)  # re-read the site on the next run
+            dropped += 1
+    return dropped
 
 
 def needs_check(rec: dict, today: date) -> bool:
