@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DEGREE_HUBS, FUNDING_HUBS, getCountries } from "@/lib/data";
+import { GUIDES, guidePath } from "@/lib/guides";
 
 export function SiteFooter() {
   const countries = getCountries().slice(0, 12);
@@ -34,6 +35,12 @@ export function SiteFooter() {
             A daily-updated directory of Master&apos;s and PhD scholarships, fellowships and funded doctoral positions,
             gathered from 10 major scholarship portals. Always confirm details on the official source before applying.
           </p>
+          <h2 className="mt-4 mb-2 font-semibold text-slate-900"><Link className="hover:text-brand-700 hover:underline" href="/guides">Guides</Link></h2>
+          <ul className="space-y-1">
+            {GUIDES.slice(0, 6).map((g) => (
+              <li key={g.slug}><Link className="hover:text-brand-700 hover:underline" href={guidePath(g)}>{g.title}</Link></li>
+            ))}
+          </ul>
           <p className="mt-3"><Link className="font-medium text-brand-700 hover:underline" href="/contact">Get help with your application</Link></p>
           <p className="mt-3">© {new Date().getUTCFullYear()} ShelfScout · <Link className="hover:text-brand-700 hover:underline" href="/license">License (CC BY 4.0)</Link></p>
         </div>

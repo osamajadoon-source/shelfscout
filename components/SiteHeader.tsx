@@ -4,6 +4,7 @@ const nav = [
   { href: "/degree/masters", label: "Master's" },
   { href: "/degree/phd", label: "PhD" },
   { href: "/funding/fully-funded", label: "Fully funded" },
+  { href: "/guides", label: "Guides" },
   { href: "/search", label: "Search" },
   { href: "/contact", label: "Get help" },
 ];

@@ -9,6 +9,8 @@
 | Segmented sitemaps: `/sitemap.xml` index → `/sitemaps/{pages,scholarships-phd,scholarships-masters,scholarships-masters-phd,archive}.xml` | `lib/seo/sitemap.ts`, `app/sitemap.xml/`, `app/sitemaps/[segment]/` |
 | `/robots.txt` (search + AI crawlers allowed) | `app/robots.ts` |
 | `/llms.txt`, `/llms-full.txt` | `lib/seo/llms.ts`, `app/llms*.txt/` |
+| Editorial guides (`/guides`, `/guides/[slug]`), Article JSON-LD | `lib/guides/*`, `app/guides/`, `guidePageGraph` in `lib/seo/jsonld.ts` |
+| Keyword and content plan | `docs/seo/content-plan.md` |
 | Search Console report + sitemap submit | `scripts/gsc-monitor.mjs`, `.github/workflows/seo-monitor.yml` |
 | Domain, DNS TXT, OAuth/service account steps | `docs/seo/search-console-setup.md` |
 

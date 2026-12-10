@@ -6,6 +6,7 @@ import { DEGREE_HUBS, FUNDING_HUBS, getActiveScholarships, getAllScholarships, g
 import type { Scholarship } from "@/lib/types";
 import { SITE_DESCRIPTION, SITE_NAME, SOURCE_PORTALS, absoluteUrl } from "./config";
 import { countryText, deadlineText, listText } from "./utils";
+import { GUIDES, guidePath } from "@/lib/guides";
 
 const link = (s: Scholarship) => absoluteUrl(`/scholarships/${s.slug}`);
 const nearestDeadlineFirst = (a: Scholarship, b: Scholarship) =>
@@ -34,6 +35,10 @@ export function buildLlmsTxt(): string {
     "",
     ...Object.entries(DEGREE_HUBS).map(([k, v]) => `- [${v.heading}](${absoluteUrl(`/degree/${k}`)}): all open ${v.label} listings, newest first`),
     ...Object.entries(FUNDING_HUBS).map(([k, v]) => `- [${v.heading}](${absoluteUrl(`/funding/${k}`)}): listings with funding type "${v.label}"`),
+    "",
+    "## Guides",
+    "",
+    ...GUIDES.map((g) => `- [${g.title}](${absoluteUrl(guidePath(g))}): ${g.summary}`),
     "",
     "## By country",
     "",
