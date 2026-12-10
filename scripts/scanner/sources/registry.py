@@ -94,7 +94,10 @@ SOURCES = [
         list_urls=["https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"]
         + [f"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en?page={n}" for n in range(1, 10)],
         hints={"degree_level": "Master's", "funding_type": "Fully Funded", "host_country": "Multiple",
-               "institution": "Erasmus Mundus consortium", "eligible_nationalities": "All nationalities"},
+               "institution": "Erasmus Mundus consortium", "eligible_nationalities": "All nationalities",
+               # The catalogue lists no countries; a programme site on a national domain (.pl, .fr)
+               # belongs to the coordinating university, which is one of the study countries.
+               "partner_country_from_url": True},
         fetch_details=False,
         max_items=250,
     ),

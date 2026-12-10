@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from .normalize import norm
+from .normalize import country_from_url, detect_country, norm
 
 ROLLING_MAX_AGE_DAYS = 365  # rolling listings not seen again for a year are archived
 FUZZY_THRESHOLD = 0.88
@@ -84,6 +84,9 @@ def _merge(existing: dict, new: dict) -> bool:
         if existing[field] == unknown and new[field] != unknown:
             existing[field] = new[field]
             changed = True
+    if new.get("host_countries") and not existing.get("host_countries"):
+        existing["host_countries"] = new["host_countries"]
+        changed = True
     if existing["funding_type"] == "Partial" and new["funding_type"] != "Partial":
         existing["funding_type"] = new["funding_type"]
         changed = True
@@ -132,6 +135,28 @@ class Store:
         self.slugs.add(rec["slug"])
         self.urls.add(rec["source_url"])
         return "new"
+
+    def refresh_countries(self, regenerate_summary) -> int:
+        """Re-run country detection on saved records whose country is still unknown.
+
+        Uses only facts already in the record (title, institution, listing URL), so records
+        that the portals no longer show still benefit when the rules improve.
+        """
+        changed = 0
+        for r in self.active + self.archive:
+            before = (r["host_country"], r.get("host_countries"))
+            if r["host_country"] == "Unspecified":
+                inst = r["institution"] if r["institution"] != "Unspecified" else ""
+                r["host_country"] = detect_country(r["title"], "", inst)
+            if (r["host_country"] == "Multiple" and not r.get("host_countries")
+                    and r["source_name"] == "Erasmus Mundus Catalogue"):
+                c = country_from_url(r["source_url"])
+                if c:
+                    r["host_countries"] = [c]
+            if (r["host_country"], r.get("host_countries")) != before:
+                r["summary"] = regenerate_summary(r)
+                changed += 1
+        return changed
 
     def expire(self, today: date) -> int:
         """Move past-deadline (and very old rolling) listings to the archive."""

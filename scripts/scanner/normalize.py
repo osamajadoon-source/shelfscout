@@ -6,10 +6,12 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from urllib.parse import urlparse
 
 from dateutil import parser as dateparser
 
 from .countries import NAME_TO_CANONICAL
+from .country_hints import CCTLD, NAME_TO_COUNTRY
 
 SOURCE_NAMES = (
     "FindAPhD", "ProFellow", "ScholarshipPortal", "EURAXESS", "DAAD", "Scholars4Dev",
@@ -155,12 +157,32 @@ def find_countries(s: str) -> list[str]:
     return found
 
 
-def detect_country(title: str, text: str) -> str:
-    in_title = find_countries(re.sub(r"\bfor\b.*$", "", title))  # "X Scholarships in Germany for African students"
+_HINT_RX = re.compile(
+    r"(?<![\w.])(" + "|".join(sorted((re.escape(k) for k in NAME_TO_COUNTRY), key=len, reverse=True)) + r")(?![\w])")
+
+
+def countries_from_names(s: str) -> list[str]:
+    """Countries implied by well-known programme, university or city names in s."""
+    return list(dict.fromkeys(NAME_TO_COUNTRY[m.group(1)] for m in _HINT_RX.finditer(s)))
+
+
+def country_from_url(url: str) -> str | None:
+    """Country of a website's country-code domain (e.g. .pl -> Poland), else None."""
+    host = (urlparse(url).hostname or "").lower()
+    return CCTLD.get(host.rsplit(".", 1)[-1]) if "." in host else None
+
+
+def detect_country(title: str, text: str, institution: str = "") -> str:
+    head = re.sub(r"\bfor\b.*$", "", title)  # "X Scholarships in Germany for African students"
+    in_title = find_countries(head)
     if len(in_title) == 1:
         return in_title[0]
     if len(in_title) > 1:
         return "Multiple"
+    # A named scheme, university or city ("Chevening", "University of Nottingham", "Seoul").
+    named = countries_from_names(f"{head} | {institution}")
+    if len(named) == 1:
+        return named[0]
     m = re.search(r"(host (country|countries)|study in|location|country)\s*[:\-]?\s*([^.\n]{0,80})", text, re.I)
     if m:
         cs = find_countries(m.group(3))
@@ -272,7 +294,8 @@ def build_summary(rec: dict) -> str:
     if rec["institution"] != "Unspecified":
         where.append(f"at {rec['institution']}")
     if rec["host_country"] == "Multiple":
-        where.append("across several host countries")
+        extra = rec.get("host_countries") or []
+        where.append("across several host countries" + (f", including {' and '.join(extra)}" if extra else ""))
     elif rec["host_country"] != "Unspecified":
         where.append(f"in {rec['host_country']}")
     field_part = "" if rec["discipline"] in ("Unspecified", "Any discipline") else f" in {rec['discipline']}"
@@ -309,7 +332,6 @@ def normalize(item: RawItem, today: date) -> dict | None:
     rec = {
         "title": title,
         "degree_level": degree,
-        "host_country": h.get("host_country") or detect_country(title, text),
         "institution": h.get("institution") or detect_institution(title, text),
         "funding_type": h.get("funding_type") or detect_funding(blob),
         "deadline": h.get("deadline") or detect_deadline(blob, today),
@@ -320,6 +342,12 @@ def normalize(item: RawItem, today: date) -> dict | None:
         "date_added": today.isoformat(),
         "status": "active",
     }
+    rec["host_country"] = h.get("host_country") or detect_country(
+        title, text, rec["institution"] if rec["institution"] != "Unspecified" else "")
+    if rec["host_country"] == "Multiple" and h.get("partner_country_from_url"):
+        c = country_from_url(item.url)  # e.g. a joint master run from a Polish university's site
+        if c:
+            rec["host_countries"] = [c]
     if rec["deadline"] != "Rolling" and rec["deadline"] < today.isoformat():
         return None  # already closed when we first saw it: nothing to apply to
     rec["id"] = make_id(title, rec["institution"] if rec["institution"] != "Unspecified" else item.url)
@@ -327,4 +355,7 @@ def normalize(item: RawItem, today: date) -> dict | None:
     rec["summary"] = build_summary(rec)
     order = ["id", "slug", "title", "degree_level", "host_country", "institution", "funding_type", "deadline",
              "eligible_nationalities", "discipline", "summary", "source_name", "source_url", "date_added", "status"]
-    return {k: rec[k] for k in order}
+    out = {k: rec[k] for k in order}
+    if rec.get("host_countries"):
+        out["host_countries"] = rec["host_countries"]
+    return out

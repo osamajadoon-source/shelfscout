@@ -39,7 +39,12 @@ export default async function ScholarshipPage({ params }: Props) {
   const deadlineText = s.deadline === "Rolling" ? "Rolling (no fixed deadline)" : formatDate(s.deadline);
 
   const facts: [string, React.ReactNode][] = [
-    ["Host country", hasCountryHub ? <Link className={linkCls} href={`/country/${countrySlug}`}>{s.host_country}</Link> : s.host_country],
+    ["Host country", hasCountryHub ? <Link className={linkCls} href={`/country/${countrySlug}`}>{s.host_country}</Link>
+      : s.host_country === "Multiple" && s.host_countries?.length ? (
+        <>Multiple, including{" "}{s.host_countries.map((c, i) => (
+          <span key={c}>{i > 0 && ", "}<Link className={linkCls} href={`/country/${slugify(c)}`}>{c}</Link></span>
+        ))}</>
+      ) : s.host_country],
     ["Host institution", s.institution],
     ["Degree level", <Link key="dl" className={linkCls} href={`/degree/${degreeHub}`}>{s.degree_level}</Link>],
     ["Funding coverage", fundingHub ? <Link key="f" className={linkCls} href={`/funding/${fundingHub}`}>{s.funding_type}</Link> : s.funding_type],
