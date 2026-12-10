@@ -75,7 +75,7 @@ class FakeFetcher:
 
 
 def test_enrich_programmes_counts_and_marks_checked():
-    good = '<html><head><meta name="description" content="A joint master in marine environment and ocean services across Europe."></head></html>'
+    good = '<html><head><meta name="description" content="A two-year joint master in marine environment and ocean services, taught by four universities across Europe with a research thesis."></head></html>'
     recs = [rec(source_url="https://a.eu/"), rec(source_url="https://b.eu/"), rec(source_url="https://c.eu/")]
     stats = enrich_programmes(recs, FakeFetcher({"https://a.eu/": good}, blocked={"https://b.eu/"}), TODAY)
     assert stats == {"checked": 3, "enriched": 1, "blocked": 1, "failed": 1}
@@ -110,3 +110,40 @@ def test_catalogue_acronym_and_project_url_flow_to_record(tmp_path):
     store.urls.add(old["source_url"])
     assert store.add(dict(out), lambda r: r["summary"]) == "duplicate"
     assert old["acronym"] == "MAIA" and old["project_url"] == out["project_url"]
+
+
+def test_catalogue_acronym_from_plain_text_before_url_link():
+    html = """<div><a href="http://www.reanima.eu/">RE:ANIMA - European Master in Animation</a><br>
+    ReAnima - Project overview<br>
+    <a href="https://erasmus-plus.ec.europa.eu/projects/search/details/101325714">https://erasmus-plus.ec.europa.eu/projects/search/details/101325714</a></div>"""
+    src = ErasmusCatalogueSource(name="Erasmus Mundus Catalogue", homepage="", list_urls=["https://e.eu/c"])
+
+    class F:
+        def get(self, url):
+            return SimpleNamespace(url=url, text=html, content=html.encode())
+
+    item = src.collect(F(), set()).items[0]
+    assert item.hints["acronym"] == "ReAnima"
+    assert item.hints["project_url"].endswith("/101325714")
+
+
+def test_rejects_disclaimers_news_addresses_menus_and_mojibake():
+    from scanner.enrich import _usable
+    title = "Some Programme"
+    bad = [
+        "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the EU.",
+        "On 26 November, around 600 students came to Erasmus Day 2026, organised by the International Relations Office, to learn about studying abroad.",
+        "Research Centre for Marine Biology (PIE-EHU) Areatza Pasealekua 48620 Plentzia Bizkaia Basque Country Spain and more words here to pass length.",
+        "Welcome to Mipdal Program Structure Universities & Associates Student Life Application & Admission 0Specialization tracks 0Universities 0Scholarships",
+        "Joint Master degree study Sustainability in Agriculture (Danube AgriFood Master â DAFM) focuses on food production and technology in the region.",
+    ]
+    assert not any(_usable(b, title) for b in bad)
+    good = "The two-year MSc programme in European Environmental Economics and Policy prepares you to lead the green transition across four universities."
+    assert _usable(good, title)
+
+
+def test_soft_hyphens_removed():
+    r = rec()
+    html = '<html><head><meta name="description" content="The recruit­ment cam­paign for schol­ar­ship hold­ers for the 2027–2029 intake will run from November 15 2026 to February 15 2027."></head></html>'
+    enrich_record(r, html)
+    assert "­" not in r["about"] and "recruitment campaign" in r["about"]

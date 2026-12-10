@@ -10,6 +10,9 @@ from ..normalize import RawItem, clean_text
 from .base import FeedSource, HtmlListSource, SourceResult, failure_status
 
 
+_OVERVIEW_RX = re.compile(r"^(.+?)\s*-\s*Project overview$", re.I)
+
+
 @dataclass
 class ErasmusCatalogueSource(HtmlListSource):
     """Each catalogue entry: programme title linked to its own website, then a project-details link."""
@@ -31,9 +34,15 @@ class ErasmusCatalogueSource(HtmlListSource):
                 if len(title) < 5 or any(i.url == prog["href"] for i in res.items):
                     continue
                 hints = dict(self.hints)
-                # "MAIA - Project overview" -> acronym "MAIA"; the link is the EU project record.
-                acronym = re.sub(r"\s*-\s*Project overview\s*$", "", clean_text(details.get_text(" ")), flags=re.I)
-                if 2 <= len(acronym) <= 30 and acronym.lower() != title.lower():
+                # "MAIA - Project overview" (plain text, or the link text in older markup) gives the
+                # acronym; the link itself is the EU project record.
+                acronym = None
+                for txt in [details.get_text(" ")] + list(details.find_all_previous(string=True, limit=8)):
+                    m = _OVERVIEW_RX.match(clean_text(txt))
+                    if m:
+                        acronym = m.group(1)
+                        break
+                if acronym and 2 <= len(acronym) <= 30 and acronym.lower() != title.lower():
                     hints["acronym"] = acronym
                 if details["href"].startswith("https://erasmus-plus.ec.europa.eu/"):
                     hints["project_url"] = details["href"].strip()
