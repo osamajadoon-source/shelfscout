@@ -199,3 +199,49 @@ export const homePageGraph = (latest: Scholarship[]) =>
       ],
     },
   ]);
+
+/** Guide article: Article + BreadcrumbList + FAQPage (FAQ text is rendered visibly on the page). */
+export const guidePageGraph = (g: { title: string; description: string; path: string; published: string; updated: string; faqs: FaqItem[]; keyword: string }) =>
+  graph([
+    {
+      "@type": "Article",
+      "@id": `${absoluteUrl(g.path)}#article`,
+      headline: g.title,
+      description: g.description,
+      url: absoluteUrl(g.path),
+      mainEntityOfPage: absoluteUrl(g.path),
+      datePublished: g.published,
+      dateModified: g.updated,
+      inLanguage: "en",
+      keywords: g.keyword,
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": SITE_ID },
+      image: absoluteUrl("/og-default.png"),
+    },
+    breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: g.title, path: g.path },
+    ]),
+    ...(g.faqs.length ? [faqLd(g.faqs)] : []),
+  ]);
+
+/** /guides index: CollectionPage listing every guide. */
+export const guidesIndexGraph = (guides: Array<{ title: string; path: string }>, description: string) =>
+  graph([
+    {
+      "@type": "CollectionPage",
+      "@id": absoluteUrl("/guides"),
+      url: absoluteUrl("/guides"),
+      name: "Scholarship guides",
+      description,
+      isPartOf: { "@id": SITE_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: guides.length,
+        itemListElement: guides.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(g.path), name: g.title })),
+      },
+    },
+    breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }]),
+  ]);

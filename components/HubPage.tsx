@@ -4,6 +4,7 @@ import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import { ScholarshipGrid } from "./ScholarshipCard";
 import { JsonLd } from "./seo/JsonLd";
 import { hubPageGraph } from "@/lib/seo/jsonld";
+import { guidePath, guidesForPath } from "@/lib/guides";
 
 export function HubPage({
   heading, intro, items, crumbs, siblings, path,
@@ -16,6 +17,7 @@ export function HubPage({
   siblings: { href: string; label: string }[];
 }) {
   const latest = items[0]?.date_added;
+  const guides = guidesForPath(path);
   return (
     <>
       <JsonLd
@@ -33,6 +35,14 @@ export function HubPage({
       <p className="mt-2 text-sm text-slate-500">
         {items.length} active listing{items.length === 1 ? "" : "s"}{latest ? ` · updated ${latest}` : ""}
       </p>
+      {guides.length > 0 && (
+        <aside aria-label="Guides" className="mt-4 max-w-3xl rounded-lg border border-brand-100 bg-brand-50 px-4 py-3 text-sm">
+          <span className="font-semibold">Guides: </span>
+          {guides.map((g, i) => (
+            <span key={g.slug}>{i > 0 && " · "}<Link href={guidePath(g)} className="text-brand-700 hover:underline">{g.title}</Link></span>
+          ))}
+        </aside>
+      )}
       <section className="mt-8" aria-label="Scholarships">
         <ScholarshipGrid items={items} headingLevel="h2" />
       </section>

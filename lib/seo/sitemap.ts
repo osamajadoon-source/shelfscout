@@ -5,6 +5,7 @@
 import { DEGREE_HUBS, FUNDING_HUBS, getActiveScholarships, getAllScholarships, getByDegree, getByFunding, getCountries, getByCountry, isExpired } from "@/lib/data";
 import type { Scholarship } from "@/lib/types";
 import { absoluteUrl } from "./config";
+import { GUIDES, guidePath } from "@/lib/guides";
 
 export interface SitemapEntry {
   loc: string;
@@ -31,6 +32,8 @@ export function sitemapEntries(segment: SitemapSegment): SitemapEntry[] {
       const out: SitemapEntry[] = [{ loc: absoluteUrl("/"), lastmod: newest(active), changefreq: "daily", priority: 1 }];
       out.push({ loc: absoluteUrl("/contact"), changefreq: "monthly", priority: 0.6 });
       out.push({ loc: absoluteUrl("/license"), changefreq: "monthly", priority: 0.3 });
+      out.push({ loc: absoluteUrl("/guides"), lastmod: GUIDES.reduce((m, g) => (g.updated > m ? g.updated : m), ""), changefreq: "weekly", priority: 0.8 });
+      for (const g of GUIDES) out.push({ loc: absoluteUrl(guidePath(g)), lastmod: g.updated, changefreq: "monthly", priority: 0.8 });
       for (const d of Object.keys(DEGREE_HUBS) as Array<keyof typeof DEGREE_HUBS>) {
         const items = getByDegree(d);
         if (items.length) out.push({ loc: absoluteUrl(`/degree/${d}`), lastmod: newest(items), changefreq: "daily", priority: 0.9 });
