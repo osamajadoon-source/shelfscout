@@ -23,6 +23,9 @@ jobs:
           node-version: 20
       - name: Submit sitemap and write report to job summary
         env:
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_SITE: sc-domain:useshelfscout.com
         run: node scripts/gsc-monitor.mjs --submit-sitemap ${{ github.event.inputs.inspect && format('--inspect {0}', github.event.inputs.inspect) || '' }}
