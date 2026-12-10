@@ -191,6 +191,7 @@ export const homePageGraph = (latest: Scholarship[]) =>
       url: SITE_URL,
       creator: { "@id": ORG_ID },
       isAccessibleForFree: true,
+      license: absoluteUrl("/license"),
       dateModified: latest[0]?.date_added,
       isBasedOn: SOURCE_PORTALS.map((p) => p.url),
       distribution: [
