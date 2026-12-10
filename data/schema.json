@@ -134,6 +134,43 @@
           }
         }
       }
+    },
+    "acronym": {
+      "type": "string",
+      "description": "Optional. Programme acronym from the source (e.g. Erasmus Mundus catalogue 'MAIA - Project overview')."
+    },
+    "project_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional. Official EU project record (erasmus-plus.ec.europa.eu) for Erasmus Mundus programmes."
+    },
+    "about": {
+      "type": "string",
+      "maxLength": 320,
+      "description": "Optional. Short description quoted from the programme's own website (meta description or first paragraph), shown attributed with a link. Never written by us."
+    },
+    "ects": {
+      "type": "integer",
+      "enum": [
+        60,
+        90,
+        120
+      ],
+      "description": "Optional. Programme length in ECTS, only when the programme site names exactly one."
+    },
+    "duration_months": {
+      "type": "integer",
+      "enum": [
+        12,
+        18,
+        24
+      ],
+      "description": "Optional. Derived from ects (60=12, 90=18, 120=24 months)."
+    },
+    "details_checked": {
+      "type": "string",
+      "format": "date",
+      "description": "Optional. Last date the scanner read the programme's own website for the fields above."
     }
   }
 }

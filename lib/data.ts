@@ -86,16 +86,42 @@ export function getCountries(): { slug: string; name: string; count: number }[] 
 export const getByCountry = (slug: string) =>
   getActiveScholarships().filter((s) => hostCountriesOf(s).some((c) => slugify(c) === slug));
 
+/** Field-of-study hubs (/field/[slug]) from the discipline field. Indexed once they have FIELD_HUB_MIN listings. */
+export const FIELD_HUB_MIN = 3;
+const knownField = (d: string) => d !== "Unspecified" && d !== "Any discipline";
+export function getFields(): { slug: string; name: string; count: number }[] {
+  const map = new Map<string, { name: string; count: number }>();
+  for (const s of getAllScholarships()) {
+    if (!knownField(s.discipline)) continue;
+    const slug = slugify(s.discipline);
+    const cur = map.get(slug) ?? { name: s.discipline, count: 0 };
+    if (!isExpired(s)) cur.count++;
+    map.set(slug, cur);
+  }
+  return [...map.entries()].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+export const getByField = (slug: string) => getActiveScholarships().filter((s) => knownField(s.discipline) && slugify(s.discipline) === slug);
+
 export const getDisciplines = () => [...new Set(getActiveScholarships().map((s) => s.discipline))].sort();
+
+const mix = (str: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+};
 
 /** Related scholarships for internal linking: same degree, then country, then discipline. */
 export function getRelated(s: Scholarship, n = 4): Scholarship[] {
   const score = (o: Scholarship) =>
-    (o.degree_level === s.degree_level ? 2 : 0) + (o.host_country === s.host_country ? 2 : 0) + (o.discipline === s.discipline ? 1 : 0);
+    (o.degree_level === s.degree_level ? 2 : 0) +
+    (o.host_country === s.host_country && !["Multiple", "Unspecified"].includes(s.host_country) ? 2 : 0) +
+    (knownField(s.discipline) && o.discipline === s.discipline ? 3 : 0) +
+    (o.source_name === s.source_name ? 1 : 0);
   return getActiveScholarships()
     .filter((o) => o.slug !== s.slug)
     .map((o) => [o, score(o)] as const)
-    .sort((a, b) => b[1] - a[1])
+    // Ties broken by a per-page hash so pages in the same field don't all show the same four.
+    .sort((a, b) => b[1] - a[1] || mix(a[0].slug + s.slug) - mix(b[0].slug + s.slug))
     .slice(0, n)
     .map(([o]) => o);
 }

@@ -314,6 +314,9 @@ def build_summary(rec: dict) -> str:
 
 # --------------------------------------------------------------------------- main entry
 
+# Optional facts an adapter may pass through unchanged (see data/schema.json).
+OPTIONAL_HINT_FIELDS = ("acronym", "project_url")
+
 def normalize(item: RawItem, today: date) -> dict | None:
     """Build a schema record from a RawItem, or return None if out of scope."""
     if item.source_name not in SOURCE_NAMES:
@@ -358,4 +361,7 @@ def normalize(item: RawItem, today: date) -> dict | None:
     out = {k: rec[k] for k in order}
     if rec.get("host_countries"):
         out["host_countries"] = rec["host_countries"]
+    for k in OPTIONAL_HINT_FIELDS:
+        if h.get(k):
+            out[k] = h[k]
     return out

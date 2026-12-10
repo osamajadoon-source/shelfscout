@@ -5,7 +5,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GuideBlock } from "@/components/GuideBody";
 import { ScholarshipGrid } from "@/components/ScholarshipCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getActiveScholarships } from "@/lib/data";
+import { FIELD_HUB_MIN, getActiveScholarships, getFields } from "@/lib/data";
+import { detailScore } from "@/lib/seo/quality";
 import { GUIDES, getGuide, guidePath } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { guidePageGraph } from "@/lib/seo/jsonld";
@@ -31,7 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuidePage({ params }: Props) {
   const g = getGuide((await params).slug);
   if (!g) notFound();
-  const all = g.listings ? getActiveScholarships().filter(g.listings.filter) : [];
+  // Listings with the most real detail first.
+  const all = g.listings ? getActiveScholarships().filter(g.listings.filter).sort((a, b) => detailScore(b) - detailScore(a)) : [];
+  const fields = g.showFields ? getFields().filter((f) => f.count >= FIELD_HUB_MIN) : [];
   const listed = all.slice(0, g.listings?.limit ?? 0);
   return (
     <article className="mx-auto max-w-3xl">
@@ -74,6 +77,19 @@ export default async function GuidePage({ params }: Props) {
             <p className="mt-4"><Link href={g.listings.moreHref} className="font-medium text-brand-700 hover:underline">{g.listings.moreLabel} →</Link></p>
           )}
         </section>
+      )}
+
+      {fields.length > 0 && (
+        <nav aria-labelledby="fields-h" className="mt-8">
+          <h2 id="fields-h" className="mb-3 text-lg font-semibold">Browse by field of study</h2>
+          <ul className="flex flex-wrap gap-2">
+            {fields.map((f) => (
+              <li key={f.slug}>
+                <Link href={`/field/${f.slug}`} className="inline-block rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm hover:border-brand-600">{f.name} ({f.count})</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       {g.faqs.length > 0 && (
