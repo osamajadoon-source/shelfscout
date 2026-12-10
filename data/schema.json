@@ -48,6 +48,14 @@
       "type": "string",
       "description": "English short country name (e.g. 'Germany', 'United Kingdom'), or 'Multiple' for multi-country programs. 'Unspecified' when unknown."
     },
+    "host_countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Optional, only when host_country is 'Multiple': study countries known so far (may be a partial list). Records appear on each listed country's /country hub."
+    },
     "institution": {
       "type": "string",
       "description": "Host university or funding body. 'Unspecified' when unknown."

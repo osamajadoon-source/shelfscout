@@ -11,6 +11,7 @@ export interface Scholarship {
   slug: string;
   degree_level: DegreeLevel;
   host_country: string; // e.g. "Germany", "Multiple", or "Unspecified"
+  host_countries?: string[]; // only with "Multiple": study countries we know of (may be partial)
   institution: string;
   funding_type: FundingType;
   deadline: string; // "YYYY-MM-DD" | "Rolling"

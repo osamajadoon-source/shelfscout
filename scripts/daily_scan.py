@@ -71,8 +71,9 @@ def main() -> int:
                  entry["fetched"], entry["in_scope"], entry["new"], entry["merged"], entry["duplicate"],
                  "; ".join(entry["notes"][:2]))
 
+    countries_refreshed = store.refresh_countries(build_summary)
     expired = store.expire(today)
-    report.update({"new": total_new, "expired": expired, "active_total": len(store.active),
+    report.update({"new": total_new, "expired": expired, "countries_refreshed": countries_refreshed, "active_total": len(store.active),
                    "archive_total": len(store.archive), "requests": fetcher.requests_made,
                    "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
 

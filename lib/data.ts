@@ -62,20 +62,29 @@ export const getByDegree = (level: DegreeHub) => getActiveScholarships().filter(
 export const getByFunding = (slug: string) =>
   getActiveScholarships().filter((s) => s.funding_type === FUNDING_HUBS[slug]?.label);
 
+/** Named host countries of a record: its single host_country, or for "Multiple" the known study countries. */
+export function hostCountriesOf(s: Scholarship): string[] {
+  if (s.host_country === "Unspecified") return [];
+  if (s.host_country === "Multiple") return s.host_countries ?? [];
+  return [s.host_country];
+}
+
 /** Countries with at least one record (active or archived), for /country/[slug]. */
 export function getCountries(): { slug: string; name: string; count: number }[] {
   const map = new Map<string, { name: string; count: number }>();
   for (const s of getAllScholarships()) {
-    if (s.host_country === "Unspecified" || s.host_country === "Multiple") continue;
-    const slug = slugify(s.host_country);
-    const cur = map.get(slug) ?? { name: s.host_country, count: 0 };
-    if (!isExpired(s)) cur.count++;
-    map.set(slug, cur);
+    for (const name of hostCountriesOf(s)) {
+      const slug = slugify(name);
+      const cur = map.get(slug) ?? { name, count: 0 };
+      if (!isExpired(s)) cur.count++;
+      map.set(slug, cur);
+    }
   }
   return [...map.entries()].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-export const getByCountry = (slug: string) => getActiveScholarships().filter((s) => slugify(s.host_country) === slug);
+export const getByCountry = (slug: string) =>
+  getActiveScholarships().filter((s) => hostCountriesOf(s).some((c) => slugify(c) === slug));
 
 export const getDisciplines = () => [...new Set(getActiveScholarships().map((s) => s.discipline))].sort();
 

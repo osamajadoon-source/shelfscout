@@ -84,3 +84,32 @@ def test_country_from_description_opening():
     from scanner.normalize import detect_country
     assert detect_country("Ghent University Doctoral Scholarships", "Ghent University in Belgium invites applications") == "Belgium"
     assert detect_country("Some Scholarship", "Open to students from Kenya") == "Unspecified"
+
+
+def test_country_from_named_scheme_university_or_city():
+    from scanner.normalize import detect_country
+    assert detect_country("University of Nottingham Developing Solutions Masters Scholarship 2027", "") == "United Kingdom"
+    assert detect_country("TaiwanICDF International Higher Education Scholarship Program 2027", "") == "Taiwan"
+    assert detect_country("UNDP Seoul Policy Centre Internship", "") == "South Korea"
+    assert detect_country("LSE PhD Studentships for International Students", "") == "United Kingdom"
+    assert detect_country("ANSO-CAS-TWAS PhD", "", "University of Chinese Academy of Sciences") == "China"
+    # Study destinations vary: stay unknown rather than guess the UK.
+    assert detect_country("Queen Elizabeth Commonwealth Scholarships 2027", "") == "Unspecified"
+
+
+def test_country_from_url_skips_generic_domains():
+    from scanner.normalize import country_from_url
+    assert country_from_url("https://put.poznan.pl/en") == "Poland"
+    assert country_from_url("https://www.up.pt/minder/web/") == "Portugal"
+    assert country_from_url("https://emildai.eu") is None
+    assert country_from_url("https://example.co/x") is None
+
+
+def test_erasmus_record_gets_partner_country_from_domain():
+    rec = normalize(RawItem("Erasmus Mundus Catalogue", "Innovative Bioinspired Materials for Sustainable Applications",
+                            "https://put.poznan.pl/en", "Erasmus Mundus Joint Master scholarship programme.",
+                            {"degree_level": "Master's", "funding_type": "Fully Funded", "host_country": "Multiple",
+                             "institution": "Erasmus Mundus consortium", "partner_country_from_url": True}), TODAY)
+    assert rec["host_country"] == "Multiple"
+    assert rec["host_countries"] == ["Poland"]
+    assert "including Poland" in rec["summary"]
