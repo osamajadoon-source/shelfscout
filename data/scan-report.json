@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-10",
-  "started_at": "2026-12-10T16:14:00+00:00",
+  "date": "2026-12-11",
+  "started_at": "2026-12-11T17:27:27+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -25,7 +25,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 2.9
+      "seconds": 2.8
     },
     {
       "source": "ScholarshipPortal",
@@ -39,7 +39,7 @@
         "https://www.scholarshipportal.com/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.scholarshipportal.com/scholarships",
         "https://www.mastersportal.com/scholarships/: HTTPError: 403 Client Error: Forbidden for url: https://www.mastersportal.com/scholarships/"
       ],
-      "seconds": 2.1
+      "seconds": 2.2
     },
     {
       "source": "EURAXESS",
@@ -52,7 +52,7 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.0
+      "seconds": 2.1
     },
     {
       "source": "DAAD",
@@ -76,29 +76,31 @@
       "merged": 0,
       "duplicate": 4,
       "notes": [],
-      "seconds": 2.4
+      "seconds": 2.9
     },
     {
       "source": "Erasmus Mundus Catalogue",
       "status": "ok",
       "fetched": 199,
       "in_scope": 199,
-      "new": 1,
+      "new": 0,
       "merged": 0,
-      "duplicate": 198,
+      "duplicate": 199,
       "notes": [],
-      "seconds": 20.3
+      "seconds": 20.5
     },
     {
       "source": "IEFA",
-      "status": "ok",
-      "fetched": 40,
-      "in_scope": 14,
-      "new": 4,
+      "status": "error",
+      "fetched": 0,
+      "in_scope": 0,
+      "new": 0,
       "merged": 0,
-      "duplicate": 10,
-      "notes": [],
-      "seconds": 42.2
+      "duplicate": 0,
+      "notes": [
+        "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
+      ],
+      "seconds": 0.2
     },
     {
       "source": "EduCanada",
@@ -114,28 +116,28 @@
     {
       "source": "Opportunity Desk",
       "status": "ok",
-      "fetched": 19,
-      "in_scope": 7,
+      "fetched": 18,
+      "in_scope": 6,
       "new": 0,
       "merged": 0,
-      "duplicate": 7,
+      "duplicate": 6,
       "notes": [],
-      "seconds": 7.1
+      "seconds": 8.8
     }
   ],
   "dropped_placeholders": 0,
   "programme_pages": {
-    "checked": 2,
-    "enriched": 2,
+    "checked": 1,
+    "enriched": 1,
     "blocked": 0,
     "failed": 0,
     "pruned": 1
   },
-  "new": 5,
+  "new": 0,
   "expired": 0,
   "countries_refreshed": 0,
   "active_total": 231,
   "archive_total": 0,
-  "requests": 62,
-  "finished_at": "2026-12-10T16:15:42+00:00"
+  "requests": 39,
+  "finished_at": "2026-12-11T17:28:28+00:00"
 }
