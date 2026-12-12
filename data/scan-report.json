@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-11",
-  "started_at": "2026-12-11T17:27:27+00:00",
+  "date": "2026-12-12",
+  "started_at": "2026-12-12T16:20:00+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -14,7 +14,7 @@
         "https://www.findaphd.com/phds/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/?Sort=I",
         "https://www.findaphd.com/phds/funded-phd-projects/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/funded-phd-projects/?Sort=I"
       ],
-      "seconds": 0.0
+      "seconds": 0.1
     },
     {
       "source": "ProFellow",
@@ -25,7 +25,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 2.8
+      "seconds": 4.2
     },
     {
       "source": "ScholarshipPortal",
@@ -39,7 +39,7 @@
         "https://www.scholarshipportal.com/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.scholarshipportal.com/scholarships",
         "https://www.mastersportal.com/scholarships/: HTTPError: 403 Client Error: Forbidden for url: https://www.mastersportal.com/scholarships/"
       ],
-      "seconds": 2.2
+      "seconds": 2.1
     },
     {
       "source": "EURAXESS",
@@ -52,7 +52,7 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.1
+      "seconds": 2.2
     },
     {
       "source": "DAAD",
@@ -65,7 +65,7 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.1
+      "seconds": 2.2
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 4,
       "notes": [],
-      "seconds": 2.9
+      "seconds": 2.2
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -111,18 +111,18 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 16.1
+      "seconds": 16.2
     },
     {
       "source": "Opportunity Desk",
       "status": "ok",
-      "fetched": 18,
+      "fetched": 20,
       "in_scope": 6,
       "new": 0,
       "merged": 0,
       "duplicate": 6,
       "notes": [],
-      "seconds": 8.8
+      "seconds": 7.0
     }
   ],
   "dropped_placeholders": 0,
@@ -139,5 +139,5 @@
   "active_total": 231,
   "archive_total": 0,
   "requests": 39,
-  "finished_at": "2026-12-11T17:28:28+00:00"
+  "finished_at": "2026-12-12T16:21:00+00:00"
 }
