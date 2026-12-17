@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-16",
-  "started_at": "2026-12-16T13:03:16+00:00",
+  "date": "2026-12-17",
+  "started_at": "2026-12-17T07:57:41+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -14,18 +14,18 @@
         "https://www.findaphd.com/phds/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/?Sort=I",
         "https://www.findaphd.com/phds/funded-phd-projects/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/funded-phd-projects/?Sort=I"
       ],
-      "seconds": 0.1
+      "seconds": 0.0
     },
     {
       "source": "ProFellow",
-      "status": "ok",
-      "fetched": 12,
+      "status": "empty",
+      "fetched": 0,
       "in_scope": 0,
       "new": 0,
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 2.8
+      "seconds": 2.1
     },
     {
       "source": "ScholarshipPortal",
@@ -39,7 +39,7 @@
         "https://www.scholarshipportal.com/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.scholarshipportal.com/scholarships",
         "https://www.mastersportal.com/scholarships/: HTTPError: 403 Client Error: Forbidden for url: https://www.mastersportal.com/scholarships/"
       ],
-      "seconds": 2.2
+      "seconds": 2.1
     },
     {
       "source": "EURAXESS",
@@ -52,20 +52,20 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.0
+      "seconds": 2.1
     },
     {
       "source": "DAAD",
-      "status": "empty",
+      "status": "error",
       "fetched": 0,
       "in_scope": 0,
       "new": 0,
       "merged": 0,
       "duplicate": 0,
       "notes": [
-        "listing fetched but no matching links (site may render with JavaScript or changed layout)"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (ConnectTimeout) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&da"
       ],
-      "seconds": 2.2
+      "seconds": 25.0
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 1,
       "notes": [],
-      "seconds": 4.8
+      "seconds": 2.3
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -87,10 +87,21 @@
       "merged": 0,
       "duplicate": 199,
       "notes": [],
-      "seconds": 20.6
+      "seconds": 20.3
     },
     {
       "source": "IEFA",
+      "status": "ok",
+      "fetched": 40,
+      "in_scope": 10,
+      "new": 0,
+      "merged": 0,
+      "duplicate": 10,
+      "notes": [],
+      "seconds": 42.1
+    },
+    {
+      "source": "EduCanada",
       "status": "error",
       "fetched": 0,
       "in_scope": 0,
@@ -98,31 +109,21 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [
-        "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
+        "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng: RobotsUnavailable: robots.txt unavailable (ConnectTimeout) for https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
+        "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng: RobotsUnavailable: robots.txt unavailable (ConnectTimeout) for https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng"
       ],
-      "seconds": 0.1
-    },
-    {
-      "source": "EduCanada",
-      "status": "ok",
-      "fetched": 6,
-      "in_scope": 0,
-      "new": 0,
-      "merged": 0,
-      "duplicate": 0,
-      "notes": [],
-      "seconds": 16.1
+      "seconds": 25.1
     },
     {
       "source": "Opportunity Desk",
       "status": "ok",
       "fetched": 20,
-      "in_scope": 6,
-      "new": 0,
+      "in_scope": 7,
+      "new": 1,
       "merged": 0,
       "duplicate": 6,
       "notes": [],
-      "seconds": 7.1
+      "seconds": 7.5
     }
   ],
   "dropped_placeholders": 0,
@@ -133,11 +134,11 @@
     "failed": 0,
     "pruned": 1
   },
-  "new": 0,
+  "new": 1,
   "expired": 0,
   "countries_refreshed": 0,
-  "active_total": 232,
+  "active_total": 233,
   "archive_total": 0,
-  "requests": 39,
-  "finished_at": "2026-12-16T13:04:17+00:00"
+  "requests": 51,
+  "finished_at": "2026-12-17T07:59:53+00:00"
 }
