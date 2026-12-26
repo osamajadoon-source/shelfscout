@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-25",
-  "started_at": "2026-12-25T08:25:30+00:00",
+  "date": "2026-12-26",
+  "started_at": "2026-12-26T07:59:57+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -25,7 +25,7 @@
       "merged": 0,
       "duplicate": 1,
       "notes": [],
-      "seconds": 3.0
+      "seconds": 2.7
     },
     {
       "source": "ScholarshipPortal",
@@ -39,7 +39,7 @@
         "https://www.scholarshipportal.com/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.scholarshipportal.com/scholarships",
         "https://www.mastersportal.com/scholarships/: HTTPError: 403 Client Error: Forbidden for url: https://www.mastersportal.com/scholarships/"
       ],
-      "seconds": 2.2
+      "seconds": 2.3
     },
     {
       "source": "EURAXESS",
@@ -52,7 +52,7 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.2
+      "seconds": 2.1
     },
     {
       "source": "DAAD",
@@ -65,7 +65,7 @@
       "notes": [
         "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&in"
       ],
-      "seconds": 0.5
+      "seconds": 0.6
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 2.3
+      "seconds": 2.2
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -87,7 +87,7 @@
       "merged": 0,
       "duplicate": 199,
       "notes": [],
-      "seconds": 20.7
+      "seconds": 20.5
     },
     {
       "source": "IEFA",
@@ -100,7 +100,7 @@
       "notes": [
         "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
       ],
-      "seconds": 0.3
+      "seconds": 0.1
     },
     {
       "source": "EduCanada",
@@ -111,18 +111,18 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 16.1
+      "seconds": 16.2
     },
     {
       "source": "Opportunity Desk",
       "status": "ok",
       "fetched": 20,
       "in_scope": 5,
-      "new": 1,
+      "new": 0,
       "merged": 0,
-      "duplicate": 4,
+      "duplicate": 5,
       "notes": [],
-      "seconds": 6.6
+      "seconds": 6.7
     }
   ],
   "dropped_placeholders": 0,
@@ -133,11 +133,11 @@
     "failed": 0,
     "pruned": 1
   },
-  "new": 1,
+  "new": 0,
   "expired": 0,
   "countries_refreshed": 0,
   "active_total": 237,
   "archive_total": 0,
   "requests": 38,
-  "finished_at": "2026-12-25T08:26:27+00:00"
+  "finished_at": "2026-12-26T08:00:53+00:00"
 }
