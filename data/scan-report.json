@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-29",
-  "started_at": "2026-12-29T08:58:44+00:00",
+  "date": "2026-12-30",
+  "started_at": "2026-12-30T08:52:43+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -56,16 +56,16 @@
     },
     {
       "source": "DAAD",
-      "status": "empty",
+      "status": "error",
       "fetched": 0,
       "in_scope": 0,
       "new": 0,
       "merged": 0,
       "duplicate": 0,
       "notes": [
-        "listing fetched but no matching links (site may render with JavaScript or changed layout)"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&in"
       ],
-      "seconds": 2.5
+      "seconds": 0.5
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 4.1
+      "seconds": 2.3
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -87,7 +87,7 @@
       "merged": 0,
       "duplicate": 199,
       "notes": [],
-      "seconds": 20.3
+      "seconds": 20.7
     },
     {
       "source": "IEFA",
@@ -100,7 +100,7 @@
       "notes": [
         "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
       ],
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "source": "EduCanada",
@@ -111,18 +111,18 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 16.1
+      "seconds": 16.2
     },
     {
       "source": "Opportunity Desk",
       "status": "ok",
-      "fetched": 20,
+      "fetched": 19,
       "in_scope": 5,
-      "new": 0,
+      "new": 2,
       "merged": 0,
-      "duplicate": 5,
+      "duplicate": 3,
       "notes": [],
-      "seconds": 6.5
+      "seconds": 6.6
     }
   ],
   "dropped_placeholders": 0,
@@ -133,11 +133,11 @@
     "failed": 0,
     "pruned": 1
   },
-  "new": 0,
+  "new": 2,
   "expired": 0,
   "countries_refreshed": 0,
-  "active_total": 237,
+  "active_total": 239,
   "archive_total": 0,
-  "requests": 40,
-  "finished_at": "2026-12-29T08:59:44+00:00"
+  "requests": 38,
+  "finished_at": "2026-12-30T08:53:39+00:00"
 }
