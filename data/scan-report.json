@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-31",
-  "started_at": "2026-12-31T08:51:11+00:00",
+  "date": "2027-01-01",
+  "started_at": "2027-01-01T09:06:29+00:00",
   "sources": [
     {
       "source": "FindAPhD",
@@ -14,18 +14,18 @@
         "https://www.findaphd.com/phds/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/?Sort=I",
         "https://www.findaphd.com/phds/funded-phd-projects/?Sort=I: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.findaphd.com/phds/funded-phd-projects/?Sort=I"
       ],
-      "seconds": 0.1
+      "seconds": 0.0
     },
     {
       "source": "ProFellow",
-      "status": "empty",
-      "fetched": 0,
-      "in_scope": 0,
-      "new": 0,
+      "status": "ok",
+      "fetched": 12,
+      "in_scope": 2,
+      "new": 1,
       "merged": 0,
-      "duplicate": 0,
+      "duplicate": 1,
       "notes": [],
-      "seconds": 2.1
+      "seconds": 2.9
     },
     {
       "source": "ScholarshipPortal",
@@ -52,7 +52,7 @@
       "notes": [
         "listing fetched but no matching links (site may render with JavaScript or changed layout)"
       ],
-      "seconds": 2.2
+      "seconds": 2.1
     },
     {
       "source": "DAAD",
@@ -63,9 +63,9 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [
-        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (ConnectTimeout) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&da"
+        "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=&page=1&back=1: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&in"
       ],
-      "seconds": 25.1
+      "seconds": 0.4
     },
     {
       "source": "Scholars4Dev",
@@ -76,7 +76,7 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 2.2
+      "seconds": 2.4
     },
     {
       "source": "Erasmus Mundus Catalogue",
@@ -87,18 +87,20 @@
       "merged": 0,
       "duplicate": 199,
       "notes": [],
-      "seconds": 20.5
+      "seconds": 20.4
     },
     {
       "source": "IEFA",
-      "status": "ok",
-      "fetched": 40,
-      "in_scope": 10,
+      "status": "error",
+      "fetched": 0,
+      "in_scope": 0,
       "new": 0,
       "merged": 0,
-      "duplicate": 10,
-      "notes": [],
-      "seconds": 42.3
+      "duplicate": 0,
+      "notes": [
+        "https://www.iefa.org/scholarships: RobotsUnavailable: robots.txt unavailable (HTTP 403) for https://www.iefa.org/scholarships"
+      ],
+      "seconds": 0.2
     },
     {
       "source": "EduCanada",
@@ -109,18 +111,18 @@
       "merged": 0,
       "duplicate": 0,
       "notes": [],
-      "seconds": 16.2
+      "seconds": 16.1
     },
     {
       "source": "Opportunity Desk",
       "status": "ok",
-      "fetched": 20,
-      "in_scope": 4,
-      "new": 0,
+      "fetched": 19,
+      "in_scope": 5,
+      "new": 2,
       "merged": 0,
-      "duplicate": 4,
+      "duplicate": 3,
       "notes": [],
-      "seconds": 6.7
+      "seconds": 6.9
     }
   ],
   "dropped_placeholders": 0,
@@ -131,11 +133,11 @@
     "failed": 0,
     "pruned": 1
   },
-  "new": 0,
-  "expired": 1,
+  "new": 3,
+  "expired": 2,
   "countries_refreshed": 0,
-  "active_total": 238,
-  "archive_total": 1,
-  "requests": 59,
-  "finished_at": "2026-12-31T08:53:14+00:00"
+  "active_total": 239,
+  "archive_total": 3,
+  "requests": 38,
+  "finished_at": "2027-01-01T09:07:25+00:00"
 }
